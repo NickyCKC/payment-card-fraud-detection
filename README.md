@@ -1,6 +1,6 @@
 # Payment Card Fraud Detection
 
-A learning and portfolio project investigating which machine-learning model detects payment-card fraud effectively while keeping false alarms and decision latency low.
+A payment-card fraud detection project.
 
 **Status: planning and repository setup only.** No dataset, model, benchmark, API, or dashboard has been implemented yet. This document is the project roadmap, not a claim of completed work.
 
@@ -9,8 +9,6 @@ A learning and portfolio project investigating which machine-learning model dete
 > Which model catches the most fraud at an acceptable false-positive rate and decision latency?
 
 We will build a reproducible experiment pipeline first, then a small service that scores simulated transactions. The aim is to understand and explain our choices, not simply produce an impressive accuracy number.
-
-Project owner: Nicholas Chang Chia Kuan, Computer Engineering undergraduate at NTU.
 
 ## What the finished demonstration will do
 
@@ -194,7 +192,7 @@ Complete and verify each stage before starting the next. A stage may contain sev
 
 **Suggested commit:** `Add fraud scoring API and transaction replay demo`
 
-### Stage 8 - Reproducibility and portfolio presentation
+### Stage 8 - Reproducibility and project documentation
 
 **Build:** A clean repository another person can understand and reproduce.
 
@@ -211,7 +209,7 @@ Complete and verify each stage before starting the next. A stage may contain sev
 
 **Complete when:** The documented workflow works from a clean environment, the limitations are clear, and every claimed result has an identifiable artifact.
 
-**Suggested commit:** `Document reproducibility and portfolio demonstration`
+**Suggested commit:** `Document reproducibility and project demonstration`
 
 ## Intended structure - add as needed
 
@@ -245,7 +243,7 @@ Only the initial documentation and source-control safeguards exist today. The st
 - Keep credentials, personal/real payment data, downloaded datasets, and large generated artifacts out of Git.
 - Commit small, reviewed result summaries and reproducibility metadata, not unreviewed raw logs.
 
-The repository starts private while we develop it. It can be made public once its contents, attribution, and reproducibility are ready for portfolio review.
+The repository starts private while we develop it. It can be made public once its contents, attribution, and reproducibility are ready for review.
 
 ## Progress checklist
 
@@ -257,6 +255,6 @@ The repository starts private while we develop it. It can be made public once it
 - [ ] Stage 5: Model comparison and error analysis.
 - [ ] Stage 6: Decision policy and final offline assessment.
 - [ ] Stage 7: API and demonstration.
-- [ ] Stage 8: Reproducibility and portfolio presentation.
+- [ ] Stage 8: Reproducibility and project documentation.
 
 **Next task:** Inspect simulator licensing, establish the minimal Python environment, and prepare a small reproducible dataset. No need to install API, dashboard, cloud, or advanced-model tools yet.

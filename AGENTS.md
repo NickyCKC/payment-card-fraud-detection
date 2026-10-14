@@ -1,8 +1,11 @@
 # Project working instructions
 
-## Purpose and owner
+## Purpose
 
-This is Nicholas Chang Chia Kuan's payment-card fraud learning and portfolio project. Follow the staged roadmap in README.md. The owner enjoys model experiments and needs to understand the reasoning well enough to explain it in interviews.
+This is a payment-card fraud detection project. Follow the staged roadmap in README.md. Explain decisions clearly so their reasoning can be discussed in interviews.
+
+- Do not include the user's name or personal background in project files.
+- Describe this as a payment-card fraud detection project, without labeling it a learning or portfolio project.
 
 ## Teaching and implementation
 
