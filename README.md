@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status: Stage 1 complete.** Reproducible synthetic data generation and validation are implemented. Model experiments, evaluation splits, API, and dashboard are planned in the roadmap below.
+**Status: Stages 1 and 2 complete.** Reproducible data preparation, chronological splits, and label-availability rules are implemented. Model experiments, API, and dashboard remain planned.
 
 ## Run the data setup
 
@@ -18,6 +18,14 @@ python -m venv .venv
 The default setup produces 113,798 synthetic transactions, including 2,454 fraud labels. Generated CSV and metadata files stay in `data/raw/`, outside Git. The simulator is included at a fixed upstream revision; data generation does not download or execute a notebook.
 
 Read the [data summary](docs/data-summary.md), [data card](docs/data-card.md), and [dataset decision](docs/decisions/001-initial-dataset.md) for measured checks and limitations. See [third-party notices](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for source attribution and licensing.
+
+Prepare chronological evaluation files with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_splits.py
+```
+
+The [evaluation protocol](docs/evaluation-protocol.md) describes the fixed dates, seven-day label-delay assumption, and prediction-history rules. The [split decision](docs/decisions/002-chronological-evaluation.md) explains why they were chosen. Generated split files remain outside Git.
 
 ## The question we want to answer
 
@@ -246,7 +254,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation scripts, validation tests, dataset documentation, and the attributed simulator are implemented. Evaluation, features, models, and serving components remain planned.
+Data preparation, fixed evaluation configuration, split scripts, history reference filters, correctness tests, documentation, and the attributed simulator are implemented. Features, model fitting, performance metrics, and serving components remain planned.
 
 ## Git and GitHub workflow
 
@@ -264,7 +272,7 @@ The repository starts private while we develop it. It can be made public once it
 
 - [x] Create repository and project roadmap.
 - [x] Stage 1: Data and project foundations.
-- [ ] Stage 2: Chronological evaluation.
+- [x] Stage 2: Chronological evaluation.
 - [ ] Stage 3: Simple baselines and metrics.
 - [ ] Stage 4: Behavioural features.
 - [ ] Stage 5: Model comparison and error analysis.
@@ -272,4 +280,4 @@ The repository starts private while we develop it. It can be made public once it
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Define chronological training, validation, and final-test periods, plus an explicit assumption for when fraud labels become available. Record and test these rules before training models.
+**Next task:** Implement a transaction-rule baseline and logistic regression, fit preprocessing on eligible training rows only, and compare validation fraud detection against false positives. Keep final-test performance untouched until model and threshold selection are frozen.

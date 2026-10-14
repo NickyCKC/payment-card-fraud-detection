@@ -1,0 +1,10 @@
+{
+  "protocol_version": 1,
+  "dataset_sha256": "af58454048662ae1f727c890bc88b81fedceadbb8caacdb3992aceba81109c8a",
+  "start": "2026-01-01",
+  "fit_at": "2026-01-31",
+  "validation_end": "2026-02-15",
+  "test_start": "2026-02-22",
+  "end": "2026-03-02",
+  "label_delay_days": 7
+}

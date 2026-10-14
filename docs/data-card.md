@@ -51,7 +51,7 @@ Later scenarios can overwrite earlier scenario annotations; the scenario field r
 
 The preparation command records row counts, fraud rate, observed entities, amount quantiles, scenario counts, daily counts, timestamp range, dependency versions, configuration, and SHA-256 hashes in `metadata.json`.
 
-Stage 1 validates data and describes it. It does not train a model or define final evaluation splits. Stage 2 will specify when labels become available and how history is updated during replay.
+Stage 1 validates data and describes it. Stage 2 adds the fixed chronological splits and delayed-label rules described in [the evaluation protocol](evaluation-protocol.md). Neither stage trains a model.
 
 ## Limitations
 
