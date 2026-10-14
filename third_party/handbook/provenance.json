@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook",
+  "commit": "81cf7d1714bb7b2f5b496407d9055d91dc68dc25",
+  "notebook": "Chapter_3_GettingStarted/SimulatedDataset.ipynb",
+  "license": "GPL-3.0-only",
+  "notebook_sha256": "3906c03740e37ecf1606f548fa937a2e8664127f76a54edad43d1bd64e9a731b",
+  "license_sha256": "8928c97ab246d626c36ee2880bd3fcd77558ca57f4b54b2a0f52dc781a0daeee",
+  "adapted_code_sha256": "3c656790be9e52abe5ce468221a2d0cb99f27872ead8a521fa22e94ec138fd46"
+}

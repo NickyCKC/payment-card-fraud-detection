@@ -2,7 +2,22 @@
 
 A payment-card fraud detection project.
 
-**Status: planning and repository setup only.** No dataset, model, benchmark, API, or dashboard has been implemented yet. This document is the project roadmap, not a claim of completed work.
+**Status: Stage 1 complete.** Reproducible synthetic data generation and validation are implemented. Model experiments, evaluation splits, API, and dashboard are planned in the roadmap below.
+
+## Run the data setup
+
+Run these commands in this repository using Windows PowerShell and Python 3.13:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\prepare_data.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The default setup produces 113,798 synthetic transactions, including 2,454 fraud labels. Generated CSV and metadata files stay in `data/raw/`, outside Git. The simulator is included at a fixed upstream revision; data generation does not download or execute a notebook.
+
+Read the [data summary](docs/data-summary.md), [data card](docs/data-card.md), and [dataset decision](docs/decisions/001-initial-dataset.md) for measured checks and limitations. See [third-party notices](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for source attribution and licensing.
 
 ## The question we want to answer
 
@@ -231,7 +246,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Only the initial documentation and source-control safeguards exist today. The structure above is a plan, not an implemented application.
+Data preparation scripts, validation tests, dataset documentation, and the attributed simulator are implemented. Evaluation, features, models, and serving components remain planned.
 
 ## Git and GitHub workflow
 
@@ -248,7 +263,7 @@ The repository starts private while we develop it. It can be made public once it
 ## Progress checklist
 
 - [x] Create repository and project roadmap.
-- [ ] Stage 1: Data and project foundations.
+- [x] Stage 1: Data and project foundations.
 - [ ] Stage 2: Chronological evaluation.
 - [ ] Stage 3: Simple baselines and metrics.
 - [ ] Stage 4: Behavioural features.
@@ -257,4 +272,4 @@ The repository starts private while we develop it. It can be made public once it
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Inspect simulator licensing, establish the minimal Python environment, and prepare a small reproducible dataset. No need to install API, dashboard, cloud, or advanced-model tools yet.
+**Next task:** Define chronological training, validation, and final-test periods, plus an explicit assumption for when fraud labels become available. Record and test these rules before training models.
