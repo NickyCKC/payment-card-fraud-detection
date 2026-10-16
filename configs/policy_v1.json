@@ -1,0 +1,93 @@
+{
+  "policy_version": 1,
+  "model": "gradient_boosting",
+  "model_kind": "HistGradientBoostingClassifier",
+  "model_path": "models/policy_v1/model.joblib",
+  "model_params": {
+    "max_iter": 100,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 30,
+    "learning_rate": 0.1,
+    "l2_regularization": 1.0,
+    "class_weight": "balanced",
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "features": [
+    "amount",
+    "time_sin",
+    "time_cos",
+    "customer_count_1d",
+    "customer_count_7d",
+    "customer_mean_7d",
+    "customer_amount_ratio_7d",
+    "customer_gap_hours",
+    "customer_no_history_7d",
+    "terminal_known_count_14d",
+    "terminal_known_fraud_rate_14d",
+    "terminal_no_label_history_14d"
+  ],
+  "threshold": 0.8649648578340251,
+  "comparison": ">=",
+  "at_or_above_threshold": "review",
+  "below_threshold": "approve",
+  "score_semantics": "uncalibrated classifier ranking score; not a fraud probability claim",
+  "protocol": {
+    "protocol_version": 1,
+    "dataset_sha256": "af58454048662ae1f727c890bc88b81fedceadbb8caacdb3992aceba81109c8a",
+    "start": "2026-01-01",
+    "fit_at": "2026-01-31",
+    "validation_end": "2026-02-15",
+    "test_start": "2026-02-22",
+    "end": "2026-03-02",
+    "label_delay_days": 7
+  },
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "validation_reference": {
+    "threshold": 0.8649648578340251,
+    "tp": 436,
+    "fp": 276,
+    "fn": 274,
+    "tn": 27402,
+    "recall": 0.6140845070422535,
+    "precision": 0.6123595505617978,
+    "false_positive_rate": 0.009971818773032734,
+    "flagged": 712,
+    "flagged_rate": 0.025081020149358885,
+    "recall_wilson95": [
+      0.5777538552660564,
+      0.6491872925171405
+    ],
+    "precision_wilson95": [
+      0.5760605998746051,
+      0.6474525789563479
+    ],
+    "false_positive_rate_wilson95": [
+      0.008867373679905886,
+      0.011212268046514658
+    ],
+    "target_false_positive_rate": 0.01
+  },
+  "calibration": "not applied; scores are not presented as probabilities",
+  "cost_model": "none; no monetary savings claims",
+  "hash_semantics": "CSV and binary bytewise; .py/.json/.txt normalize CRLF to LF",
+  "files_sha256": {
+    "models/policy_v1/model.joblib": "295b6a10df47cf4245e935bd5847c2e41ff72cdf476f1fdf61577993f6d2e43e",
+    "data/splits/manifest.json": "53ab6809764c4d95a534991556ce2368ace3bf2a8ba361a8fb1258d3de6b592c",
+    "requirements.txt": "07e7701843dc925d477d88a8898c9eab0268e206dd765a539d7ba8ca633710c8",
+    "configs/evaluation.json": "7a066ebb147374bbc85519189a5f0390efe7c641ec8ff0b86462afa9ac44e747",
+    "configs/baselines.json": "6e0fc28143d91761c2bfbf66b4f69ac0d371bde2ab4072f259552b24510f2f6e",
+    "configs/history_features.json": "d42165717d530b12d142248ab616767ab1406073ccd58b27837c6f9cf0943440",
+    "configs/model_comparison.json": "fac9a15d858b75ae35ee8d472ac5d89e8cb4ecc5a8a97764eb658f1838cbcaac",
+    "docs/model-comparison-results.json": "acace75d0f22516ccfc7a95ad1017db819d4d748994688b5fe4731ba9f85c7b2",
+    "scripts/history_features.py": "05bdc57e442895a2495f7b48f8c220cefe7f06227ad8172377108eb300ad15db",
+    "scripts/run_baselines.py": "ce072034647a36ca5457d5beb13de7590be244edba1d7aae7e983b8615324e27",
+    "scripts/decision_policy.py": "0862da6c0e10cc1719be4dfbf28fcd6a3079959acc9017f2a49e7a3f9c9a7123",
+    "scripts/evaluate_final.py": "687d3c0792874632b5d46709f6b3783aeca44c6e1f6016c78da09b6091dd9384"
+  }
+}
