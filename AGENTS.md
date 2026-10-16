@@ -19,6 +19,8 @@ This is a payment-card fraud detection project. Follow the staged roadmap in REA
 
 ## Evaluation integrity
 
+- Policy v1's final assessment is complete and recorded in `docs/final-assessment.md`. Preserve its frozen model, threshold, ordered features, and results. Do not treat the observed final period as a fresh test for later tuning. API work must match the frozen policy's semantics.
+
 - Synthetic data performance does not establish real-world fraud detection quality.
 - Preserve chronological evaluation and explicit label-availability assumptions.
 - Fit preprocessing and any resampling only on training data.

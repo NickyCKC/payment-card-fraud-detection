@@ -1,0 +1,101 @@
+{
+  "scope": "one-time synthetic final-test assessment of frozen policy v1",
+  "policy_sha256": "33c022156e98588972619a8b4abaa1cee285c39a0bba6e88ff3ed22252020ffa",
+  "frozen_source_commit": "66503fa73b1a79c477dd43016b9323dccec8a16e",
+  "model_sha256": "295b6a10df47cf4245e935bd5847c2e41ff72cdf476f1fdf61577993f6d2e43e",
+  "protocol": {
+    "protocol_version": 1,
+    "dataset_sha256": "af58454048662ae1f727c890bc88b81fedceadbb8caacdb3992aceba81109c8a",
+    "start": "2026-01-01",
+    "fit_at": "2026-01-31",
+    "validation_end": "2026-02-15",
+    "test_start": "2026-02-22",
+    "end": "2026-03-02",
+    "label_delay_days": 7
+  },
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "features": [
+    "amount",
+    "time_sin",
+    "time_cos",
+    "customer_count_1d",
+    "customer_count_7d",
+    "customer_mean_7d",
+    "customer_amount_ratio_7d",
+    "customer_gap_hours",
+    "customer_no_history_7d",
+    "terminal_known_count_14d",
+    "terminal_known_fraud_rate_14d",
+    "terminal_no_label_history_14d"
+  ],
+  "test_partition": {
+    "rows": 15119,
+    "frauds": 375,
+    "fraud_rate": 0.0248032277267015,
+    "first": "2026-02-22 00:01:16",
+    "last": "2026-03-01 23:59:45",
+    "csv_sha256": "fd6dba7bd078f23eb38c9b7ec1c58882f76f7febc3349ab5a381b589f8abbcad"
+  },
+  "label_assessment_as_of": "2026-03-09 00:00:00",
+  "metrics": {
+    "threshold": 0.8649648578340251,
+    "tp": 268,
+    "fp": 174,
+    "fn": 107,
+    "tn": 14570,
+    "recall": 0.7146666666666667,
+    "precision": 0.6063348416289592,
+    "false_positive_rate": 0.011801410743353228,
+    "flagged": 442,
+    "flagged_rate": 0.029234737747205503,
+    "recall_wilson95": [
+      0.6669655280441604,
+      0.7580143580041652
+    ],
+    "precision_wilson95": [
+      0.5600593513957774,
+      0.6507779275074488
+    ],
+    "false_positive_rate_wilson95": [
+      0.010181040024719552,
+      0.013676109498016703
+    ]
+  },
+  "average_precision": 0.701559959908225,
+  "simulated_approved": 14677,
+  "simulated_reviewed": 442,
+  "validation_reference": {
+    "threshold": 0.8649648578340251,
+    "tp": 436,
+    "fp": 276,
+    "fn": 274,
+    "tn": 27402,
+    "recall": 0.6140845070422535,
+    "precision": 0.6123595505617978,
+    "false_positive_rate": 0.009971818773032734,
+    "flagged": 712,
+    "flagged_rate": 0.025081020149358885,
+    "recall_wilson95": [
+      0.5777538552660564,
+      0.6491872925171405
+    ],
+    "precision_wilson95": [
+      0.5760605998746051,
+      0.6474525789563479
+    ],
+    "false_positive_rate_wilson95": [
+      0.008867373679905886,
+      0.011212268046514658
+    ],
+    "target_false_positive_rate": 0.01
+  },
+  "threshold_refitted": false,
+  "model_refitted": false,
+  "calibrated_probability_claim": false,
+  "scores_sha256": "f94fa1c9be69f07bcff92ba0853595c4256a289d9cb91bd8711f1becf7ea3bfb"
+}

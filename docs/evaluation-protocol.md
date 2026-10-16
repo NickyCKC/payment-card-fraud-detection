@@ -2,6 +2,8 @@
 
 Protocol version 1 is stored in `configs/evaluation.json`. Dates below refer to simulated, timezone-free time. They are not the project execution dates.
 
+**Assessment status:** Policy v1's final assessment is now complete. See [the final report](final-assessment.md). The final period is already observed; later development cannot present it as a fresh untouched test. The rules below describe the protocol used.
+
 ## Timeline
 
 All intervals include their start and exclude their end. Every transaction belongs to exactly one partition.

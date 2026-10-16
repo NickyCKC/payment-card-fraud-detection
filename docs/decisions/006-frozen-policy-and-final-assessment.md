@@ -34,7 +34,7 @@ Text fingerprints normalize Windows CRLF to LF for `.py`, `.json`, and `.txt` fi
 
 ## Evidence and limitations
 
-The completed assessment will be recorded separately in `docs/final-assessment.md`, linked to the committed policy hash and source commit. A worse result or a false-positive rate above the validation target remains reportable. No final-test-driven changes to the policy are authorized by this procedure.
+The completed assessment is recorded separately in [final assessment](../final-assessment.md), linked to the committed policy hash and source commit. It caught 268 of 375 frauds and flagged 174 genuine payments. The observed 1.18% false-positive rate exceeded the 1% validation target; that result was preserved without changing the policy. No final-test-driven changes to the policy are authorized by this procedure.
 
 The fixed environment and fingerprints detect accidental artifact drift but do not prove production safety. The model binary remains a local ignored artifact and must be retained for exact policy verification and later serving. One synthetic time period cannot establish real-card performance, and delayed/complete labels remain simplified assumptions. A future revised system needs a new honest evaluation protocol rather than reusing this test as fresh evidence.
 

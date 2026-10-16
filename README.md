@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status: Stages 1-5 complete.** Data preparation, chronological evaluation, feature comparisons, tree-model comparison, prediction timing, and validation error analysis are implemented. Final-test assessment, decision policy, API, and dashboard remain planned.
+**Status: Stages 1-6 complete.** Data preparation, chronological evaluation, feature/model comparisons, prediction timing, and a frozen decision policy with final assessment are implemented. API and dashboard remain planned.
 
 ## Run the data setup
 
@@ -41,7 +41,7 @@ Compare customer spending and delayed terminal-history features with:
 .\.venv\Scripts\python.exe scripts\run_history_experiments.py
 ```
 
-Read the [history results](docs/history-results.md) and [feature decision](docs/decisions/004-behavioral-features.md). At the same validation limit, combined features catch 372 of 710 frauds and flag 275 genuine payments. Stage 4 established 39 passing tests. Final-test performance remains untouched.
+Read the [history results](docs/history-results.md) and [feature decision](docs/decisions/004-behavioral-features.md). At the same validation limit, combined features catch 372 of 710 frauds and flag 275 genuine payments. Stage 4 established 39 passing tests. These comparisons used validation data only.
 
 Compare fixed tree models, measure prediction calls, and inspect validation errors with:
 
@@ -49,7 +49,15 @@ Compare fixed tree models, measure prediction calls, and inspect validation erro
 .\.venv\Scripts\python.exe scripts\compare_models.py
 ```
 
-Read the [model comparison](docs/model-comparison.md) and [comparison decision](docs/decisions/005-model-comparison.md). Gradient boosting catches 436 of 710 validation frauds and flags 276 genuine payments at the primary 1% false-positive limit. The shallow tree offers fewer false positives and faster prediction with lower recall. All 43 tests pass. No final-test performance has been measured.
+Read the [model comparison](docs/model-comparison.md) and [comparison decision](docs/decisions/005-model-comparison.md). Gradient boosting catches 436 of 710 validation frauds and flags 276 genuine payments at the primary 1% false-positive limit. The shallow tree offers fewer false positives and faster prediction with lower recall. Stage 5 established 43 passing tests.
+
+## Frozen policy and completed final assessment
+
+Policy v1 uses the selected gradient-boosting model, 12 fixed features, and threshold `0.8649648578340251` for simulated approve/review decisions. The frozen policy was committed before final access. Read the [final assessment](docs/final-assessment.md) and [policy decision](docs/decisions/006-frozen-policy-and-final-assessment.md).
+
+On 15,119 final-period transactions, it caught **268 of 375 frauds (71.47% recall)**, missed 107, and flagged 174 genuine payments. Precision was 60.63%; 442 payments were sent to simulated review. **The final false-positive rate was 1.18%, exceeding the 1% validation target.** The model and threshold were preserved without test-driven tuning. Results are synthetic, and scores are not claimed to be calibrated probabilities.
+
+All 49 tests pass. The final assessment has already been performed; inspect its saved results rather than using it as a fresh test. Verification commands and artifact locations are in the assessment report. The model binary and detailed prediction files stay local and outside Git.
 
 ## The question we want to answer
 
@@ -278,7 +286,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation, evaluation configuration, split scripts, grouped historical replay, reference checks, feature-group and tree-model comparisons, validation metrics and errors, prediction timing, tests, documentation, and the attributed simulator are implemented. Final-test assessment, decision policy, and serving components remain planned.
+Data preparation, chronological replay, feature/model comparisons, validation analysis, prediction timing, integrity-checked policy freezing, final assessment, tests, documentation, and the attributed simulator are implemented. API, demonstration dashboard, and serving latency measurements remain planned.
 
 ## Git and GitHub workflow
 
@@ -300,8 +308,8 @@ The repository starts private while we develop it. It can be made public once it
 - [x] Stage 3: Simple baselines and metrics.
 - [x] Stage 4: Behavioural features.
 - [x] Stage 5: Model comparison and error analysis.
-- [ ] Stage 6: Decision policy and final offline assessment.
+- [x] Stage 6: Decision policy and final offline assessment.
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Freeze the selected model, features, and validation-chosen threshold in a versioned approve/review policy; verify its integrity and then perform the one-time final-test assessment. Report the frozen policy's observed false positives and missed fraud without further test-driven tuning.
+**Next task:** Build a local scoring API and transaction-replay demonstration that preserve the frozen policy's decisions and history rules. Verify online/offline consistency and measure full-request latency separately from model-only prediction timing. Do not change policy v1 using the observed final-test outcomes.
