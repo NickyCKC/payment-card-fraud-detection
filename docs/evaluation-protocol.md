@@ -62,7 +62,7 @@ Run in the repository using PowerShell after the data setup:
 
 Output goes to ignored `data/splits/`: five CSV files and `manifest.json`, which records protocol, counts, timestamps, and hashes. The input must match the dataset SHA-256 in the config; modified data require an explicitly reviewed protocol revision.
 
-Seventeen tests currently pass. Split checks cover date boundaries, delayed supervision, disjoint complete membership, current/future/simultaneous history exclusion, and missing classes. Two runs produced identical split hashes and manifests.
+Stage 2 established 17 passing data and evaluation tests. Split checks cover date boundaries, delayed supervision, disjoint complete membership, current/future/simultaneous history exclusion, and missing classes. Two runs produced identical split hashes and manifests. Stage 3 expands the full suite to 27 tests; see [baseline results](baseline-results.md).
 
 ## Limitations
 

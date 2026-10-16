@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status: Stages 1 and 2 complete.** Reproducible data preparation, chronological splits, and label-availability rules are implemented. Model experiments, API, and dashboard remain planned.
+**Status: Stages 1-3 complete.** Data preparation, chronological evaluation, and two validation baselines are implemented. Historical features, stronger models, final-test assessment, API, and dashboard remain planned.
 
 ## Run the data setup
 
@@ -26,6 +26,14 @@ Prepare chronological evaluation files with:
 ```
 
 The [evaluation protocol](docs/evaluation-protocol.md) describes the fixed dates, seven-day label-delay assumption, and prediction-history rules. The [split decision](docs/decisions/002-chronological-evaluation.md) explains why they were chosen. Generated split files remain outside Git.
+
+Fit and compare the amount rule and logistic-regression baselines with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_baselines.py
+```
+
+Read the [baseline results](docs/baseline-results.md) and [baseline decision](docs/decisions/003-simple-baselines.md). At the primary validation false-positive limit of 1%, the amount rule catches 270 of 710 frauds and flags 262 genuine payments; logistic regression catches 273 and flags 266. Neither method has been evaluated on the final test.
 
 ## The question we want to answer
 
@@ -254,7 +262,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation, fixed evaluation configuration, split scripts, history reference filters, correctness tests, documentation, and the attributed simulator are implemented. Features, model fitting, performance metrics, and serving components remain planned.
+Data preparation, evaluation configuration, split scripts, history reference filters, amount/time features, baseline fitting and validation metrics, correctness tests, documentation, and the attributed simulator are implemented. Historical features, stronger models, final-test assessment, and serving components remain planned.
 
 ## Git and GitHub workflow
 
@@ -273,11 +281,11 @@ The repository starts private while we develop it. It can be made public once it
 - [x] Create repository and project roadmap.
 - [x] Stage 1: Data and project foundations.
 - [x] Stage 2: Chronological evaluation.
-- [ ] Stage 3: Simple baselines and metrics.
+- [x] Stage 3: Simple baselines and metrics.
 - [ ] Stage 4: Behavioural features.
 - [ ] Stage 5: Model comparison and error analysis.
 - [ ] Stage 6: Decision policy and final offline assessment.
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Implement a transaction-rule baseline and logistic regression, fit preprocessing on eligible training rows only, and compare validation fraud detection against false positives. Keep final-test performance untouched until model and threshold selection are frozen.
+**Next task:** Add time-safe customer spending and terminal-history features, then compare feature groups against the simple baselines on validation data. Keep final-test performance untouched until model and threshold selection are frozen.

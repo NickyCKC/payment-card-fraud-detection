@@ -40,4 +40,4 @@ Get-FileHash data\raw\transactions.csv, data\reproducibility\transactions.csv -A
 
 ## Implications for the next stage
 
-Fraud is a small minority of records, so overall accuracy could hide a model that misses every fraud. We will compare fraud detection and false positives on later transactions. Synthetic scenarios can be easier than real fraud; these data cannot support claims about real payment performance. Split boundaries and label availability have not yet been implemented or used to train a model.
+Fraud is a small minority of records, so overall accuracy could hide a model that misses every fraud. We compare fraud detection and false positives on later transactions. Synthetic scenarios can be easier than real fraud; these data cannot support claims about real payment performance. This summary records Stage 1 measurements; subsequent chronological rules and model comparisons are documented in the [evaluation protocol](evaluation-protocol.md) and [baseline results](baseline-results.md).

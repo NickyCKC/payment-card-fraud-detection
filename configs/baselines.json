@@ -1,0 +1,15 @@
+{
+  "experiment_version": 1,
+  "features": ["amount", "time_sin", "time_cos"],
+  "logistic_regression": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "tol": 1e-8,
+    "l1_ratio": 0.0
+  },
+  "false_positive_targets": [0.001, 0.005, 0.01],
+  "primary_false_positive_target": 0.01,
+  "threshold_rule": "score >= threshold; maximize recall within target, then minimize false positives, then prefer higher threshold"
+}
