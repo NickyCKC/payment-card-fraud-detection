@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status: Stages 1-4 complete.** Data preparation, chronological evaluation, simple baselines, and historical feature comparisons are implemented. Stronger models, final-test assessment, API, and dashboard remain planned.
+**Status: Stages 1-5 complete.** Data preparation, chronological evaluation, feature comparisons, tree-model comparison, prediction timing, and validation error analysis are implemented. Final-test assessment, decision policy, API, and dashboard remain planned.
 
 ## Run the data setup
 
@@ -41,7 +41,15 @@ Compare customer spending and delayed terminal-history features with:
 .\.venv\Scripts\python.exe scripts\run_history_experiments.py
 ```
 
-Read the [history results](docs/history-results.md) and [feature decision](docs/decisions/004-behavioral-features.md). At the same validation limit, combined features catch 372 of 710 frauds and flag 275 genuine payments. The full suite has 39 passing tests. Final-test performance remains untouched.
+Read the [history results](docs/history-results.md) and [feature decision](docs/decisions/004-behavioral-features.md). At the same validation limit, combined features catch 372 of 710 frauds and flag 275 genuine payments. Stage 4 established 39 passing tests. Final-test performance remains untouched.
+
+Compare fixed tree models, measure prediction calls, and inspect validation errors with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\compare_models.py
+```
+
+Read the [model comparison](docs/model-comparison.md) and [comparison decision](docs/decisions/005-model-comparison.md). Gradient boosting catches 436 of 710 validation frauds and flags 276 genuine payments at the primary 1% false-positive limit. The shallow tree offers fewer false positives and faster prediction with lower recall. All 43 tests pass. No final-test performance has been measured.
 
 ## The question we want to answer
 
@@ -270,7 +278,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation, evaluation configuration, split scripts, grouped historical feature replay, independent reference checks, amount/time features, logistic feature-group comparisons, validation metrics, tests, documentation, and the attributed simulator are implemented. Stronger models, final-test assessment, and serving components remain planned.
+Data preparation, evaluation configuration, split scripts, grouped historical replay, reference checks, feature-group and tree-model comparisons, validation metrics and errors, prediction timing, tests, documentation, and the attributed simulator are implemented. Final-test assessment, decision policy, and serving components remain planned.
 
 ## Git and GitHub workflow
 
@@ -291,9 +299,9 @@ The repository starts private while we develop it. It can be made public once it
 - [x] Stage 2: Chronological evaluation.
 - [x] Stage 3: Simple baselines and metrics.
 - [x] Stage 4: Behavioural features.
-- [ ] Stage 5: Model comparison and error analysis.
+- [x] Stage 5: Model comparison and error analysis.
 - [ ] Stage 6: Decision policy and final offline assessment.
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Compare a bounded set of tree-based models against logistic regression using the existing evaluation protocol, measure prediction latency under documented conditions, and inspect validation errors. Keep final-test performance untouched until model and threshold selection are frozen.
+**Next task:** Freeze the selected model, features, and validation-chosen threshold in a versioned approve/review policy; verify its integrity and then perform the one-time final-test assessment. Report the frozen policy's observed false positives and missed fraud without further test-driven tuning.

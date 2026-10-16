@@ -1,0 +1,286 @@
+{
+  "day": [
+    {
+      "group": "2026-01-31",
+      "rows": 1929,
+      "frauds": 45,
+      "genuine": 1884,
+      "tp": 29,
+      "fp": 19,
+      "fn": 16,
+      "tn": 1865,
+      "recall": 0.6444444444444445,
+      "false_positive_rate": 0.010084925690021231
+    },
+    {
+      "group": "2026-02-01",
+      "rows": 1792,
+      "frauds": 63,
+      "genuine": 1729,
+      "tp": 43,
+      "fp": 11,
+      "fn": 20,
+      "tn": 1718,
+      "recall": 0.6825396825396826,
+      "false_positive_rate": 0.006362058993637941
+    },
+    {
+      "group": "2026-02-02",
+      "rows": 1916,
+      "frauds": 56,
+      "genuine": 1860,
+      "tp": 34,
+      "fp": 19,
+      "fn": 22,
+      "tn": 1841,
+      "recall": 0.6071428571428571,
+      "false_positive_rate": 0.01021505376344086
+    },
+    {
+      "group": "2026-02-03",
+      "rows": 1898,
+      "frauds": 41,
+      "genuine": 1857,
+      "tp": 23,
+      "fp": 20,
+      "fn": 18,
+      "tn": 1837,
+      "recall": 0.5609756097560976,
+      "false_positive_rate": 0.010770059235325794
+    },
+    {
+      "group": "2026-02-04",
+      "rows": 1875,
+      "frauds": 37,
+      "genuine": 1838,
+      "tp": 20,
+      "fp": 10,
+      "fn": 17,
+      "tn": 1828,
+      "recall": 0.5405405405405406,
+      "false_positive_rate": 0.00544069640914037
+    },
+    {
+      "group": "2026-02-05",
+      "rows": 1908,
+      "frauds": 46,
+      "genuine": 1862,
+      "tp": 32,
+      "fp": 14,
+      "fn": 14,
+      "tn": 1848,
+      "recall": 0.6956521739130435,
+      "false_positive_rate": 0.007518796992481203
+    },
+    {
+      "group": "2026-02-06",
+      "rows": 1844,
+      "frauds": 51,
+      "genuine": 1793,
+      "tp": 35,
+      "fp": 12,
+      "fn": 16,
+      "tn": 1781,
+      "recall": 0.6862745098039216,
+      "false_positive_rate": 0.006692693809258227
+    },
+    {
+      "group": "2026-02-07",
+      "rows": 1889,
+      "frauds": 43,
+      "genuine": 1846,
+      "tp": 25,
+      "fp": 24,
+      "fn": 18,
+      "tn": 1822,
+      "recall": 0.5813953488372093,
+      "false_positive_rate": 0.013001083423618635
+    },
+    {
+      "group": "2026-02-08",
+      "rows": 1896,
+      "frauds": 41,
+      "genuine": 1855,
+      "tp": 21,
+      "fp": 20,
+      "fn": 20,
+      "tn": 1835,
+      "recall": 0.5121951219512195,
+      "false_positive_rate": 0.01078167115902965
+    },
+    {
+      "group": "2026-02-09",
+      "rows": 1979,
+      "frauds": 48,
+      "genuine": 1931,
+      "tp": 31,
+      "fp": 22,
+      "fn": 17,
+      "tn": 1909,
+      "recall": 0.6458333333333334,
+      "false_positive_rate": 0.011393060590367685
+    },
+    {
+      "group": "2026-02-10",
+      "rows": 1905,
+      "frauds": 46,
+      "genuine": 1859,
+      "tp": 25,
+      "fp": 16,
+      "fn": 21,
+      "tn": 1843,
+      "recall": 0.5434782608695652,
+      "false_positive_rate": 0.008606777837547068
+    },
+    {
+      "group": "2026-02-11",
+      "rows": 1870,
+      "frauds": 45,
+      "genuine": 1825,
+      "tp": 25,
+      "fp": 23,
+      "fn": 20,
+      "tn": 1802,
+      "recall": 0.5555555555555556,
+      "false_positive_rate": 0.012602739726027398
+    },
+    {
+      "group": "2026-02-12",
+      "rows": 1911,
+      "frauds": 53,
+      "genuine": 1858,
+      "tp": 32,
+      "fp": 18,
+      "fn": 21,
+      "tn": 1840,
+      "recall": 0.6037735849056604,
+      "false_positive_rate": 0.00968783638320775
+    },
+    {
+      "group": "2026-02-13",
+      "rows": 1873,
+      "frauds": 42,
+      "genuine": 1831,
+      "tp": 26,
+      "fp": 23,
+      "fn": 16,
+      "tn": 1808,
+      "recall": 0.6190476190476191,
+      "false_positive_rate": 0.012561441835062807
+    },
+    {
+      "group": "2026-02-14",
+      "rows": 1903,
+      "frauds": 53,
+      "genuine": 1850,
+      "tp": 35,
+      "fp": 25,
+      "fn": 18,
+      "tn": 1825,
+      "recall": 0.660377358490566,
+      "false_positive_rate": 0.013513513513513514
+    }
+  ],
+  "amount_band": [
+    {
+      "group": "150_or_more",
+      "rows": 869,
+      "frauds": 288,
+      "genuine": 581,
+      "tp": 259,
+      "fp": 45,
+      "fn": 29,
+      "tn": 536,
+      "recall": 0.8993055555555556,
+      "false_positive_rate": 0.0774526678141136
+    },
+    {
+      "group": "50_to_below_150",
+      "rows": 12113,
+      "frauds": 209,
+      "genuine": 11904,
+      "tp": 88,
+      "fp": 118,
+      "fn": 121,
+      "tn": 11786,
+      "recall": 0.42105263157894735,
+      "false_positive_rate": 0.00991263440860215
+    },
+    {
+      "group": "below_50",
+      "rows": 15406,
+      "frauds": 213,
+      "genuine": 15193,
+      "tp": 89,
+      "fp": 113,
+      "fn": 124,
+      "tn": 15080,
+      "recall": 0.41784037558685444,
+      "false_positive_rate": 0.007437635753307444
+    }
+  ],
+  "terminal_history": [
+    {
+      "group": "1_to_4",
+      "rows": 9010,
+      "frauds": 186,
+      "genuine": 8824,
+      "tp": 110,
+      "fp": 103,
+      "fn": 76,
+      "tn": 8721,
+      "recall": 0.5913978494623656,
+      "false_positive_rate": 0.011672710788757933
+    },
+    {
+      "group": "5_or_more",
+      "rows": 18989,
+      "frauds": 513,
+      "genuine": 18476,
+      "tp": 322,
+      "fp": 172,
+      "fn": 191,
+      "tn": 18304,
+      "recall": 0.6276803118908382,
+      "false_positive_rate": 0.009309374323446633
+    },
+    {
+      "group": "none",
+      "rows": 389,
+      "frauds": 11,
+      "genuine": 378,
+      "tp": 4,
+      "fp": 1,
+      "fn": 7,
+      "tn": 377,
+      "recall": 0.36363636363636365,
+      "false_positive_rate": 0.0026455026455026454
+    }
+  ],
+  "customer_history": [
+    {
+      "group": "none",
+      "rows": 97,
+      "frauds": 1,
+      "genuine": 96,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 96,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "group": "present",
+      "rows": 28291,
+      "frauds": 709,
+      "genuine": 27582,
+      "tp": 436,
+      "fp": 276,
+      "fn": 273,
+      "tn": 27306,
+      "recall": 0.614950634696756,
+      "false_positive_rate": 0.01000652599521427
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "scope": "warmed prediction calls only; excludes features, thresholding, I/O, network, and model loading",
+  "hardware": {
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "os": "Windows 11",
+    "machine": "AMD64"
+  },
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "config": {
+    "batch_sizes": [
+      1,
+      128
+    ],
+    "rounds": 3,
+    "warmup_calls": 20,
+    "single_calls_per_round": 100,
+    "batch_calls_per_round": 30,
+    "threads": 1
+  },
+  "seed": 42,
+  "threadpools": [
+    {
+      "api": "openblas",
+      "threads": 1,
+      "version": "0.3.34.106.0"
+    },
+    {
+      "api": "openmp",
+      "threads": 1,
+      "version": null
+    },
+    {
+      "api": "openblas",
+      "threads": 1,
+      "version": "0.3.31.dev"
+    }
+  ],
+  "models": {
+    "amount_rule": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 0.0002,
+        "p95_request_ms": 0.0003
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 0.0002,
+        "p95_request_ms": 0.0002549999999999997
+      }
+    },
+    "logistic_terminal": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 0.1714,
+        "p95_request_ms": 0.313685
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 0.2218,
+        "p95_request_ms": 0.5429599999999997
+      }
+    },
+    "logistic_combined": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 0.17295,
+        "p95_request_ms": 0.3103200000000001
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 0.1742,
+        "p95_request_ms": 0.210275
+      }
+    },
+    "decision_tree": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 0.0513,
+        "p95_request_ms": 0.062235000000000006
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 0.0527,
+        "p95_request_ms": 0.06190999999999999
+      }
+    },
+    "random_forest": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 3.2744999999999997,
+        "p95_request_ms": 6.045370000000001
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 4.26105,
+        "p95_request_ms": 4.895085
+      }
+    },
+    "gradient_boosting": {
+      "1": {
+        "calls": 300,
+        "p50_request_ms": 0.4763,
+        "p95_request_ms": 0.634465
+      },
+      "128": {
+        "calls": 90,
+        "p50_request_ms": 0.85425,
+        "p95_request_ms": 1.35559
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment_version": 1,
+  "seed": 42,
+  "fit_budget_per_run": 5,
+  "candidates": [
+    {"name": "amount_rule", "kind": "amount_rule", "feature_group": "amount", "params": {}},
+    {"name": "logistic_terminal", "kind": "logistic", "feature_group": "terminal", "params": {}},
+    {"name": "logistic_combined", "kind": "logistic", "feature_group": "combined", "params": {}},
+    {"name": "decision_tree", "kind": "decision_tree", "feature_group": "combined", "params": {"max_depth": 6, "min_samples_leaf": 50, "class_weight": "balanced", "random_state": 42}},
+    {"name": "random_forest", "kind": "random_forest", "feature_group": "combined", "params": {"n_estimators": 100, "max_depth": 10, "min_samples_leaf": 20, "max_features": "sqrt", "class_weight": "balanced", "random_state": 42, "n_jobs": 1}},
+    {"name": "gradient_boosting", "kind": "gradient_boosting", "feature_group": "combined", "params": {"max_iter": 100, "max_leaf_nodes": 15, "min_samples_leaf": 30, "learning_rate": 0.1, "l2_regularization": 1.0, "class_weight": "balanced", "early_stopping": false, "random_state": 42}}
+  ],
+  "selection": "maximize validation recall at the primary false-positive limit, then minimize false positives, then prefer earlier candidate order",
+  "latency": {"batch_sizes": [1, 128], "rounds": 3, "warmup_calls": 20, "single_calls_per_round": 100, "batch_calls_per_round": 30, "threads": 1}
+}
