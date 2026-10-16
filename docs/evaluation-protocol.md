@@ -38,7 +38,7 @@ For a prediction at time `t`:
 - Current and simultaneous transactions cannot update history until after their predictions. Score a group sharing the same timestamp using the same earlier state, then update the state.
 - Include past validation/test observations as time advances. Mature past validation/test labels may update predefined fraud-history features, exactly as they would in chronological replay. They may not trigger model refitting, threshold changes, or new feature design.
 
-`history_before` in `scripts/prepare_splits.py` implements a reference filter returning observations and mature labels separately. It is intended to define and check semantics; an efficient rolling feature implementation will be added in Stage 4. No behavioral features have been calculated yet.
+`history_before` in `scripts/prepare_splits.py` implements a reference filter returning observations and mature labels separately. Stage 4 implements grouped rolling replay in `scripts/history_features.py`, checked against independent history scans. See [history results](history-results.md) for feature definitions and comparisons.
 
 ## Inputs and fitting restrictions
 
@@ -62,7 +62,7 @@ Run in the repository using PowerShell after the data setup:
 
 Output goes to ignored `data/splits/`: five CSV files and `manifest.json`, which records protocol, counts, timestamps, and hashes. The input must match the dataset SHA-256 in the config; modified data require an explicitly reviewed protocol revision.
 
-Stage 2 established 17 passing data and evaluation tests. Split checks cover date boundaries, delayed supervision, disjoint complete membership, current/future/simultaneous history exclusion, and missing classes. Two runs produced identical split hashes and manifests. Stage 3 expands the full suite to 27 tests; see [baseline results](baseline-results.md).
+Stage 2 established 17 passing data and evaluation tests. Split checks cover date boundaries, delayed supervision, disjoint complete membership, current/future/simultaneous history exclusion, and missing classes. Two runs produced identical split hashes and manifests. Stage 3 expanded the suite to 27 tests and Stage 4 to 39; see [baseline results](baseline-results.md) and [history results](history-results.md).
 
 ## Limitations
 

@@ -1,0 +1,8 @@
+{
+  "feature_version": 1,
+  "customer_windows_days": [1, 7],
+  "terminal_label_window_days": 14,
+  "missing_history": "zero counts/mean/ratio/rate, explicit absence flags; missing gap capped at seven days",
+  "variants": ["base", "customer", "terminal", "combined"],
+  "selection": "validation recall at primary false-positive limit, then fewer false positives, then fewer features"
+}

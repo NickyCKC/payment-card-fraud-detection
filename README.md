@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status: Stages 1-3 complete.** Data preparation, chronological evaluation, and two validation baselines are implemented. Historical features, stronger models, final-test assessment, API, and dashboard remain planned.
+**Status: Stages 1-4 complete.** Data preparation, chronological evaluation, simple baselines, and historical feature comparisons are implemented. Stronger models, final-test assessment, API, and dashboard remain planned.
 
 ## Run the data setup
 
@@ -34,6 +34,14 @@ Fit and compare the amount rule and logistic-regression baselines with:
 ```
 
 Read the [baseline results](docs/baseline-results.md) and [baseline decision](docs/decisions/003-simple-baselines.md). At the primary validation false-positive limit of 1%, the amount rule catches 270 of 710 frauds and flags 262 genuine payments; logistic regression catches 273 and flags 266. Neither method has been evaluated on the final test.
+
+Compare customer spending and delayed terminal-history features with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_history_experiments.py
+```
+
+Read the [history results](docs/history-results.md) and [feature decision](docs/decisions/004-behavioral-features.md). At the same validation limit, combined features catch 372 of 710 frauds and flag 275 genuine payments. The full suite has 39 passing tests. Final-test performance remains untouched.
 
 ## The question we want to answer
 
@@ -262,7 +270,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation, evaluation configuration, split scripts, history reference filters, amount/time features, baseline fitting and validation metrics, correctness tests, documentation, and the attributed simulator are implemented. Historical features, stronger models, final-test assessment, and serving components remain planned.
+Data preparation, evaluation configuration, split scripts, grouped historical feature replay, independent reference checks, amount/time features, logistic feature-group comparisons, validation metrics, tests, documentation, and the attributed simulator are implemented. Stronger models, final-test assessment, and serving components remain planned.
 
 ## Git and GitHub workflow
 
@@ -282,10 +290,10 @@ The repository starts private while we develop it. It can be made public once it
 - [x] Stage 1: Data and project foundations.
 - [x] Stage 2: Chronological evaluation.
 - [x] Stage 3: Simple baselines and metrics.
-- [ ] Stage 4: Behavioural features.
+- [x] Stage 4: Behavioural features.
 - [ ] Stage 5: Model comparison and error analysis.
 - [ ] Stage 6: Decision policy and final offline assessment.
 - [ ] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Add time-safe customer spending and terminal-history features, then compare feature groups against the simple baselines on validation data. Keep final-test performance untouched until model and threshold selection are frozen.
+**Next task:** Compare a bounded set of tree-based models against logistic regression using the existing evaluation protocol, measure prediction latency under documented conditions, and inspect validation errors. Keep final-test performance untouched until model and threshold selection are frozen.
