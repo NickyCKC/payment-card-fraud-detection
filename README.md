@@ -2,7 +2,19 @@
 
 A payment-card fraud detection project.
 
-**Status: Stages 1-6 complete.** Data preparation, chronological evaluation, feature/model comparisons, prediction timing, and a frozen decision policy with final assessment are implemented. API and dashboard remain planned.
+**Status: Stages 1-7 complete.** Data preparation, evaluation, feature/model comparisons, a frozen policy and final assessment, a local scoring API, durable event replay, and a demonstration dashboard are implemented. Final reproducibility/documentation consolidation remains Stage 8.
+
+## Run the local service
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+$env:FRAUD_DB_PATH = 'data/service/state.sqlite'
+.\.venv\Scripts\python.exe -m uvicorn service.api:app --host 127.0.0.1 --port 8765 --workers 1 --no-access-log
+```
+
+Open `http://127.0.0.1:8765/` for the dashboard and `/docs` for API documentation. The API needs the original frozen local model and generated artifacts; see the [service guide](docs/scoring-api.md) for prerequisites, current demonstration database, replay commands, and state rules. Use the existing server if one is already running on this port.
+
+The service accepts payments separately from delayed outcomes, rejects out-of-order/conflicting requests, and recovers history and original responses from SQLite. Two HTTP demo runs produced identical scores matching offline replay. Full scoring-request latency measured about 19-20 ms p50 and 109-115 ms p95 on the local machine, including feature/state work and durable writes. All 63 tests pass. See [decision 007](docs/decisions/007-scoring-api-and-state.md) for the design and limitations.
 
 ## Run the data setup
 
@@ -286,7 +298,7 @@ payment-card-fraud-detection/
 `-- reports/                  Local raw experiment artifacts; ignored
 ```
 
-Data preparation, chronological replay, feature/model comparisons, validation analysis, prediction timing, integrity-checked policy freezing, final assessment, tests, documentation, and the attributed simulator are implemented. API, demonstration dashboard, and serving latency measurements remain planned.
+Data preparation, chronological replay, feature/model comparisons, evaluation, prediction/request timing, policy freezing, final assessment, scoring API, durable event state, dashboard, tests, documentation, and the attributed simulator are implemented. Final clean-setup and documentation consolidation remains planned.
 
 ## Git and GitHub workflow
 
@@ -309,7 +321,7 @@ The repository starts private while we develop it. It can be made public once it
 - [x] Stage 4: Behavioural features.
 - [x] Stage 5: Model comparison and error analysis.
 - [x] Stage 6: Decision policy and final offline assessment.
-- [ ] Stage 7: API and demonstration.
+- [x] Stage 7: API and demonstration.
 - [ ] Stage 8: Reproducibility and project documentation.
 
-**Next task:** Build a local scoring API and transaction-replay demonstration that preserve the frozen policy's decisions and history rules. Verify online/offline consistency and measure full-request latency separately from model-only prediction timing. Do not change policy v1 using the observed final-test outcomes.
+**Next task:** Consolidate clean setup, architecture, artifact restoration, reproducibility commands, model/data documentation, and measured limitations. Preserve policy v1 and the completed final result; do not rerun the final assessment as fresh evidence or change the model using its observed outcomes.

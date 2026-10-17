@@ -1,0 +1,49 @@
+{
+  "status": {
+    "policy_version": 1,
+    "policy_sha256": "33c022156e98588972619a8b4abaa1cee285c39a0bba6e88ff3ed22252020ffa",
+    "transactions": 252,
+    "reported_outcomes": 194,
+    "reviewed": 28,
+    "approved": 224,
+    "event_time": "2026-04-30T21:00:00"
+  },
+  "score_request_calls": 240,
+  "warmup_calls_excluded": 20,
+  "client_score_request_p50_ms": 20.46855,
+  "client_score_request_p95_ms": 115.41734999999996,
+  "server_processing_p50_ms": 18.1097,
+  "server_processing_p95_ms": 105.3740149999999,
+  "scope": "loopback HTTP scoring through receipt of response body; excludes client JSON decoding; includes feature/state work and SQLite commit; occasional simultaneous groups; descriptive demo only",
+  "fixture": {
+    "groups": 240,
+    "seed": 71,
+    "interval_hours": 3,
+    "simultaneous_every_groups": 20
+  },
+  "hardware": {
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "os": "Windows 11"
+  },
+  "service_versions": {
+    "fastapi": "0.143.3",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.1",
+    "starlette": "1.8.0",
+    "httpx": "0.28.1"
+  },
+  "online_offline_features_match": true,
+  "online_offline_scores_identical": true,
+  "prediction_sha256": "b10f4438d310cf1f1cf38ec8a6695b056cfb09b0ab9101db1145d923d2d4358f",
+  "two_http_runs_scores_and_features_identical": true,
+  "additional_observed_run": {
+    "score_request_calls": 240,
+    "warmup_calls_excluded": 20,
+    "client_score_request_p50_ms": 19.44555,
+    "client_score_request_p95_ms": 109.15348499999992,
+    "server_processing_p50_ms": 17.3025,
+    "server_processing_p95_ms": 99.90231499999997,
+    "prediction_sha256": "b10f4438d310cf1f1cf38ec8a6695b056cfb09b0ab9101db1145d923d2d4358f"
+  }
+}
