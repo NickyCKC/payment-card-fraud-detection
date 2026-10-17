@@ -64,12 +64,13 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Initial rule and logistic reference | [Baseline results](docs/baseline-results.md) |
 | Customer/terminal contribution | [History comparisons](docs/history-results.md) |
 | Fixed tree comparison and prediction timing | [Model comparison](docs/model-comparison.md) |
+| Weighting, undersampling, and SMOTE experiments | [Imbalance comparison](docs/imbalance-comparison.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. All 67 tests pass in both the working environment and a separate clean checkout. The artifact-independent check mode passes 53 tests without the original model; hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the imbalance extension, all 72 tests pass locally, including five new experiment checks. Portable mode includes 58 tests with the optional experiment dependencies installed; two sampler tests explicitly skip without them. Hosted CI has not been executed.
 
 ## Repository structure
 

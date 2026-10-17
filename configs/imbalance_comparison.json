@@ -1,0 +1,16 @@
+{
+  "experiment_version": 1,
+  "model_reference": "gradient_boosting in configs/model_comparison.json",
+  "methods": ["unweighted", "class_weight", "random_undersampling", "smote"],
+  "sampling_seeds": [42, 43, 44],
+  "sampling_strategy": 1.0,
+  "smote_k_neighbors": 5,
+  "smote_neighbor_distance": "Euclidean after StandardScaler fitted only on original eligible training rows",
+  "smote_constraints": "Measure violations without rounding or repairing; exploratory feature-space experiment only",
+  "fit_budget": 8,
+  "threads": 1,
+  "primary_false_positive_target": 0.01,
+  "false_positive_targets": [0.001, 0.005, 0.01],
+  "threshold_rule": "Existing validation recall maximization under each false-positive limit; then fewer false positives, then higher threshold",
+  "scope": "Existing development period only; no new final assessment or policy promotion"
+}
