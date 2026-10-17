@@ -1,0 +1,17 @@
+{
+  "experiment_version": 1,
+  "methods": ["unweighted", "class_weight"],
+  "windows": [
+    {"name": "jan24_jan30", "fit_at": "2026-01-24", "validation_end": "2026-01-31"},
+    {"name": "jan31_feb06", "fit_at": "2026-01-31", "validation_end": "2026-02-07"},
+    {"name": "feb07_feb14", "fit_at": "2026-02-07", "validation_end": "2026-02-15"}
+  ],
+  "training": "Expanding history from protocol start; transaction before fit_at and label available at or before fit_at",
+  "label_delay_days": 7,
+  "false_positive_targets": [0.001, 0.005, 0.01],
+  "primary_false_positive_target": 0.01,
+  "fit_budget": 6,
+  "threads": 1,
+  "thresholds": "Selected separately within each validation window using existing recall-under-FPR rule; exploratory, not forward threshold transfer",
+  "scope": "Existing development transactions only; no v1 final rows, no policy promotion"
+}
