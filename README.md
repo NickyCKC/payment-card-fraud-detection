@@ -66,12 +66,13 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Fixed tree comparison and prediction timing | [Model comparison](docs/model-comparison.md) |
 | Weighting, undersampling, and SMOTE experiments | [Imbalance comparison](docs/imbalance-comparison.md) |
 | Weighted/unweighted comparison over time | [Chronological weighting comparison](docs/temporal-weighting.md) |
+| Original Kaggle notebook, no delay, matched classifier benchmark | [Notebook reproduction](docs/notebook-reproduction.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the imbalance and chronological comparison extensions, all 77 tests pass locally, including ten new experiment checks. Portable mode includes 63 tests with the optional experiment dependencies installed; two sampler tests explicitly skip without them. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 80 tests pass locally, including 13 new experiment checks. Portable mode includes 66 tests with the optional experiment dependencies installed; two sampler tests explicitly skip without them. Hosted CI has not been executed.
 
 ## Repository structure
 
