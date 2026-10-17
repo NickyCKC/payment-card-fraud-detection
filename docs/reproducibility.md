@@ -77,7 +77,18 @@ Portable mode explicitly excludes service integration tests, which require the o
 
 ## Verification record
 
-Stage 8 clean-checkout/environment verification is in progress. Its completed command outcomes will be recorded separately in `docs/reproducibility-results.json` after execution. Earlier stage reports remain the evidence for original model selection and final evaluation.
+Verified on October 17, 2026 using a separate local clone at source commit `601a5c4e2fb45bd3c80f728e4486e5c76befdfc6` and a newly created virtual environment. The completed [verification record](reproducibility-results.json) records:
+
+- Pinned dependency installation and `pip check` succeeded.
+- Portable checks passed all 53 artifact-independent tests before restoration.
+- The verified bundle restored the original model, manifest, and completed-assessment record.
+- Full checks passed all 67 tests in the clean checkout.
+- Regenerated data matched the original CSV hash and frozen split manifest.
+- Baseline, historical-feature, and tree-comparison result JSON values and validation-score hashes matched the original reviewed results exactly. New prediction timings were not compared for identity.
+- A real loopback HTTP service started in the clean environment, accepted payments and an explicit delayed outcome, restarted with recovered state, and returned the identical original response for a retry.
+- The frozen policy still verified after development reproduction. The final evaluator was not invoked.
+
+The clean verification used the code and documentation at that commit; final handoff edits add this evidence and documentation without changing the frozen system. Original stage reports remain the evidence for historical selection and final assessment. Hosted CI and browser visual inspection were not performed.
 
 ## Scope and remaining limits
 

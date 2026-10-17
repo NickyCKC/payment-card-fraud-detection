@@ -1,0 +1,77 @@
+{
+  "verified_on": "2026-10-17",
+  "scope": "clean local clone and isolated virtual environment; no final reassessment",
+  "source_commit": "601a5c4e2fb45bd3c80f728e4486e5c76befdfc6",
+  "steps": [
+    {
+      "name": "dependency_check",
+      "exit_code": 0
+    },
+    {
+      "name": "portable_checks_without_artifacts",
+      "exit_code": 0,
+      "tests_passed": 53
+    },
+    {
+      "name": "restore_frozen_artifacts",
+      "exit_code": 0
+    },
+    {
+      "name": "full_checks_with_artifacts",
+      "exit_code": 0,
+      "tests_passed": 67
+    },
+    {
+      "name": "regenerate_data",
+      "exit_code": 0
+    },
+    {
+      "name": "regenerate_splits",
+      "exit_code": 0
+    },
+    {
+      "name": "baseline_reproduction",
+      "exit_code": 0
+    },
+    {
+      "name": "history_reproduction",
+      "exit_code": 0
+    },
+    {
+      "name": "model_comparison_reproduction",
+      "exit_code": 0
+    },
+    {
+      "name": "verify_frozen_policy_after_reproduction",
+      "exit_code": 0
+    }
+  ],
+  "development_results": {
+    "baselines": {
+      "numerically_agrees_at_1e_minus12": true,
+      "json_values_identical": true,
+      "validation_score_hash_identical": true
+    },
+    "history": {
+      "numerically_agrees_at_1e_minus12": true,
+      "json_values_identical": true,
+      "validation_score_hash_identical": true
+    },
+    "model-comparison": {
+      "numerically_agrees_at_1e_minus12": true,
+      "json_values_identical": true,
+      "validation_score_hash_identical": true
+    }
+  },
+  "raw_csv_sha256": "af58454048662ae1f727c890bc88b81fedceadbb8caacdb3992aceba81109c8a",
+  "completed_final_guard_restored": true,
+  "final_evaluator_invoked": false,
+  "clean_http_smoke": {
+    "dashboard_http": 200,
+    "payment_and_delayed_label": true,
+    "restart_recovered": true,
+    "original_retry_response_identical": true
+  },
+  "browser_visual_inspection": false,
+  "hosted_ci_executed": false
+}

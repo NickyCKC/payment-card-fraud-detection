@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status:** The scoring system and frozen final assessment are complete. Stage 8 clean-environment verification and documentation consolidation are in progress.
+**Status:** All eight implementation stages are complete. A separate clean checkout and new virtual environment reproduced the development results, restored the frozen policy, and passed all 67 tests. See the [verification record](docs/reproducibility-results.json).
 
 The system calculates customer and terminal histories using only information available before each payment, scores it with a frozen gradient-boosting model, and returns a simulated approve/review decision. A local dashboard, explicit delayed-outcome endpoint, and SQLite event log support replay, retries, and restart recovery.
 
@@ -69,7 +69,7 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. All 67 tests pass in the working environment; clean-checkout results will be recorded after verification.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. All 67 tests pass in both the working environment and a separate clean checkout. The artifact-independent check mode passes 53 tests without the original model; hosted CI has not been executed.
 
 ## Repository structure
 

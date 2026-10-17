@@ -1,6 +1,15 @@
 # Project roadmap
 
-Stages 1-7 are complete; Stage 8 clean-environment verification is in progress. This is the original implementation plan, retained for the reasoning and completion criteria.
+All eight implementation stages are complete. This is the implementation plan retained for its reasoning and completion criteria; actual results and limitations are documented in the stage reports and [clean-setup verification](reproducibility.md).
+
+- [x] Data and project foundations.
+- [x] Chronological evaluation.
+- [x] Simple baselines and metrics.
+- [x] Behavioral features.
+- [x] Model comparison and error analysis.
+- [x] Frozen policy and final assessment.
+- [x] API and demonstration.
+- [x] Reproducibility and project documentation.
 
 
 Complete and verify each stage before starting the next. A stage may contain several small commits.
@@ -146,7 +155,7 @@ Complete and verify each stage before starting the next. A stage may contain sev
 **Tasks:**
 
 - Document installation, data preparation, experiments, API startup, and demonstration commands.
-- Add a simple architecture diagram, screenshots, and optionally a short demonstration video.
+- Add a simple architecture diagram; screenshots and a demonstration video are optional visual evidence when capture is available. Browser automation was unavailable during this implementation, as documented in the architecture and service guides.
 - Run meaningful checks for features, splits, scoring, input handling, and model loading.
 - Add automated repository checks only once the implementation and checks exist.
 - Add Docker if it solves a real reproducibility need; cloud deployment is optional.
@@ -157,4 +166,3 @@ Complete and verify each stage before starting the next. A stage may contain sev
 **Complete when:** The documented workflow works from a clean environment, the limitations are clear, and every claimed result has an identifiable artifact.
 
 **Suggested commit:** `Document reproducibility and project demonstration`
-
