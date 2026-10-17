@@ -1,0 +1,32 @@
+{
+  "experiment_version": 1,
+  "dataset": "mlg-ulb/creditcardfraud",
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "label_delay_days": 0,
+  "resource_threads": 4,
+  "notebooks": {
+    "preda": {
+      "ref": "gpreda/credit-card-fraud-detection-predictive-models",
+      "version": 34,
+      "source_sha256": "1c2bc48a4842f4ff59025de2ccf56502d7560ab78bda54bce395b064bef62319",
+      "cells": [5, 50, 52, 56, 58, 60, 66, 69, 71, 73, 79, 96, 98, 103, 105],
+      "scope": "Original RF, AdaBoost and XGBoost modeling sections; original constant assignments extracted from cell 3. EDA, CatBoost and LightGBM sections excluded."
+    },
+    "dobal": {
+      "ref": "tushardobal/credit-card-fraud-detection-using-isolation-forest",
+      "version": 2,
+      "source_sha256": "d6df104633bba13c86441be851966203194a92e135bd40758bbe996d295d2753",
+      "cells": "all_code",
+      "scope": "All original code cells; package-install command replaced by a preinstalled-dependency note; RF jobs capped at four."
+    },
+    "bansal": {
+      "ref": "shivamb/semi-supervised-classification-using-autoencoders",
+      "version": 4,
+      "source_sha256": "541f8fec82f76c0c57a3789016b5a0218cc90bf9d135c82ee505a0f25b75692e",
+      "cells": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 25],
+      "scope": "All credit-card modeling/visualization cells through original classification; HTML-only cell 23 and unrelated Titanic section excluded."
+    }
+  },
+  "evaluation": "Preserve source populations and default decisions. Add explicit matched boosting controls and supplemental metrics without tuning on evaluation labels.",
+  "promotion": "None; existing frozen system and original final assessment remain unchanged."
+}
