@@ -1,0 +1,9 @@
+# Decision 026: Isolate feature coverage at forest splits
+
+The daily-relative-phase forest remains the highest-capture eligible observed recipe: 208/251 frauds with 101 false alarms and no period above 0.1% FPR. Alternative learners and fixed combinations have not beaten it. Test a targeted change within that stronger learner.
+
+Copy the exact preserved 300-tree, leaf-5, class-balanced, seed-42 forest and its 31-input daily-relative-phase view. Change only max_features from its sqrt default (nominally five candidate features per split) to 0.5 (15) or 1.0 (31). These are feature candidate budgets, not removal of input columns. A larger budget might expose a useful discriminator more reliably but may make trees more alike and increase fit cost. The underlying tree implementation can inspect additional features when needed to find a valid partition, so these nominal budgets are not hard inspection bounds.
+
+Keep all raw PCA/amount values, tree count, leaf size, seed, class weighting, data rows, windows, and zero-delay assumption fixed. Do not search additional fractions after seeing outcomes. Predeclare six fits and the existing validation FPR/recall targets. Freeze every model and threshold before later predictions. Reuse the current daily-phase forest as the audited comparator, not the older elapsed-time forest. Eligibility requires at most 0.1% FPR in every period; the user's full-recall aspiration does not relax that ceiling.
+
+Use existing checkpoint/hash/score reconciliation, plus tests that the copied parameters remain unchanged and actual fitted trees receive the intended feature budgets. The data has already been explored repeatedly; results remain development evidence. No automatic service promotion or fresh final assessment is implied. See the [feature-coverage report](../forest-feature-coverage.md).
