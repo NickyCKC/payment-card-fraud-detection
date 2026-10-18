@@ -73,6 +73,7 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Missed fraud, false alarms, model agreement, and threshold failure | [Temporal error diagnosis](docs/temporal-error-analysis.md) |
 | Weighted forest smoothing and the cost of full recall | [Leaf-size experiment](docs/forest-leaf-experiment.md) |
 | Different regularized learners under the same operating targets | [XGBoost comparison](docs/regularized-boosting.md) |
+| A fixed higher-capacity boosting intervention | [Depth-6 boosting comparison](docs/flexible-boosting.md) |
 | Continuing objective, strongest evidence, and remaining work | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
