@@ -74,13 +74,15 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Weighted forest smoothing and the cost of full recall | [Leaf-size experiment](docs/forest-leaf-experiment.md) |
 | Different regularized learners under the same operating targets | [XGBoost comparison](docs/regularized-boosting.md) |
 | A fixed higher-capacity boosting intervention | [Depth-6 boosting comparison](docs/flexible-boosting.md) |
+| Exact conflicts and similarity to earlier class patterns | [Feature-pattern audit](docs/feature-pattern-audit.md) |
+| Training-scaled linear and neural representations | [Pattern classifiers](docs/pattern-classifiers.md) |
 | Continuing objective, strongest evidence, and remaining work | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 118 tests pass locally, including 51 new experiment checks. Portable mode includes 104 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 128 tests pass locally, including 61 new experiment checks. Portable mode includes 114 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
 
 ## Repository structure
 

@@ -1,0 +1,9 @@
+{
+  "reference_run": "reports/forest-leaf-experiment",
+  "reference_model": "forest_leaf_5",
+  "primary_false_positive_target": 0.001,
+  "exclude_from_distance": ["Time"],
+  "distance": "euclidean_after_training_standard_scaler",
+  "distance_tie_tolerance": 1e-10,
+  "threads": 4
+}
