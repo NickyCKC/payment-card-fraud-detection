@@ -1,0 +1,12 @@
+{
+  "base_config": "configs/common_benchmark.json",
+  "label_delay_days": 0,
+  "fit_budget": 9,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "windows": [
+    {"name": "window_1", "train_end": 0.3, "validation_end": 0.4, "evaluation_end": 0.6},
+    {"name": "window_2", "train_end": 0.5, "validation_end": 0.6, "evaluation_end": 0.8},
+    {"name": "window_3", "train_end": 0.7, "validation_end": 0.8, "evaluation_end": 1.0}
+  ]
+}
