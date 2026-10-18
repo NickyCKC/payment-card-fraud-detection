@@ -14,3 +14,7 @@ The [feature audit](../feature-pattern-audit.md) found many missed frauds near e
 - Freeze all fitted pipelines, validation FPR thresholds, and validation recall targets before later predictions. Report actual primary FPR breaches and full-recall costs. Preserve the warning that hindsight full-recall thresholds are diagnostics only. No existing service or completed assessment is changed.
 
 The network may overfit rare examples, extrapolate poorly, or yield unstable scores; the feature change itself may remove useful timing information. Only measurements can justify retaining either candidate. This is continuing development on a fully explored two-day dataset. Commands and outcomes are in the [pattern classifier report](../pattern-classifiers.md).
+
+## Outcome
+
+Logistic catches 176/251 frauds with 126 false alarms, neural 170 with 86, versus the reference forest's 207 and 94. Both new candidates exceed the 0.1% FPR ceiling in Window 1. The neural model reaches its fixed 100-epoch budget with convergence warnings in all windows; retain these warnings and do not infer that this is the best possible neural fit. These configurations do not advance the objective. All 18 comparison vectors and 153 operating points reconciled; the 128-test milestone passed. Proceed to an isolated genuine-score calibration comparison before another model-family search.

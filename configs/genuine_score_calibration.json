@@ -1,0 +1,8 @@
+{
+  "reference_run": "reports/forest-leaf-experiment",
+  "reference_model": "forest_leaf_5",
+  "false_positive_target": 0.001,
+  "nominal_violation_probability": 0.05,
+  "policies": ["empirical_budget", "np_guarded"],
+  "label_delay_days": 0
+}
