@@ -2,7 +2,9 @@
 
 ## Continuing objective
 
-Find the best supported solution for the card-fraud problem, aiming for low false-positive rates and capture of every fraudulent transaction. This objective remains **active**. On October 19 the user explicitly confirmed **at most 0.1% of genuine payments flagged (one in 1,000)** as the final false-positive budget. Completion must address both fraud capture and this budget; flagging everything is not success. No current result establishes the joint target or guarantees future performance.
+Maximize validated fraud recall while flagging **at most 0.1% of genuine payments (one in 1,000)**. The user clarified that 100% recall is the aspiration, not a required pass condition. Apply the ceiling in every observed period; pooled results alone do not establish eligibility. The goal remains active while comparing the strongest supported solution. No current experiment guarantees future performance or establishes a global optimum.
+
+Earlier entries below record the search when full capture was treated as a joint pass condition. That historical interpretation has been superseded by the clarification above; the actual measured counts and rejected FPR breaches remain valid.
 
 ## Evidence carried forward
 
@@ -53,10 +55,14 @@ The [time-feature comparison](forest-time-views.md) completed six fixed fits, fr
 
 The highest-capture eligible primary recipe observed so far is now the cyclic-time leaf-5 forest: 208 caught, 43 missed, and no window FPR breach. The original elapsed-time reference remains preserved; the no-time variant has the highest pooled F1 in this particular comparison. These are three-refit recipes, not final deployment models or global optima. No service model is promoted.
 
+## Ranking-headroom diagnosis completed
+
+The [ranking-headroom diagnostic](ranking-headroom.md) audited all 13 original-data chronological scoring recipes and 39 evaluation vectors. It independently reconciled the best hindsight recall under 0.1% FPR per period against ROC enumeration and confusion matrices. The strongest frozen eligible recipe still catches 208/251 frauds with 101 false alarms. Its hindsight ceiling catches 210; the highest ceiling across existing recipes is 211 (no-time forest). These label-informed thresholds are not eligible policies. This evidence supports changing ranking rather than repeatedly tuning thresholds. All 141 local tests pass; no additional fit, prediction, or original-final evaluation was performed.
+
 ## Next available action
 
-The current goal continuation is **progress**: a feature intervention produced a small capture gain within the explicit false-alarm budget. No blocking condition has been established, and the full-capture objective remains unachieved and active.
+The current goal turn is **progress**: the user clarified that full recall is aspirational, and independently verified ranking ceilings changed the next experiment choice. No blocking condition has been established.
 
-Next quantify the ranking headroom in saved scores: for each fixed learner and period, calculate the maximum empirical recall achievable at 0.1% FPR using evaluation labels only as a diagnostic. Compare it with the already frozen validation policy. This distinguishes a threshold-transfer gap from a score-ranking limitation before spending more fits. Hindsight thresholds must never become eligible policies or be reported as new independent test performance. This diagnostic has not yet been implemented.
+Predeclare a small fixed score-combination experiment: daily-phase forest plus conservative weighted XGBoost, using equal arithmetic mean or maximum scores. Complementary errors are a hypothesis, not an observed gain. Use existing aligned saved validation scores, freeze all six thresholds before computing later combinations, and reject any period above 0.1% FPR. No new learner fits or threshold weight search are needed. The experiment is not implemented yet.
 
-Longer-period independent evaluation remains necessary. Do not infer that full capture is mathematically impossible from the current learners or data geometry, and do not replace the requested false-alarm ceiling with a higher one.
+The goal remains active while seeking the strongest supported solution under the user's binding ceiling. The daily-phase forest is the current highest-capture eligible development recipe observed, not a global optimum or independently confirmed production solution. Longer-period independent validation remains needed for broader claims.
