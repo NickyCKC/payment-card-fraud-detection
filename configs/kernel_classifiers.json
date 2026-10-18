@@ -1,0 +1,17 @@
+{
+  "scope": "Fixed random-versus-balanced Nyström RBF development comparison; explored original data; zero delay; no v1 promotion",
+  "reference_run": "reports/forest-leaf-experiment",
+  "reference_model": "forest_leaf_5",
+  "fit_budget": 6,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0],
+  "representation": "drop_Time_log1p_Amount_training_StandardScaler_RBF_Nystroem",
+  "kernel_params": {"n_components": 512, "gamma": 0.034482758620689655, "random_state": 42},
+  "classifier_params": {"C": 1, "class_weight": "balanced", "solver": "lbfgs", "max_iter": 1000, "random_state": 42},
+  "candidates": [
+    {"name": "kernel_random", "kind": "nystroem_logistic", "selection": "random"},
+    {"name": "kernel_balanced", "kind": "nystroem_logistic", "selection": "balanced"}
+  ]
+}

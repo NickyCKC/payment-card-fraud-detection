@@ -1,0 +1,13 @@
+# Decision 025: Test smooth kernel similarity and rare-class landmark coverage
+
+Fixed forest–XGBoost score combinations caught fewer frauds than the daily-phase forest. The ranking audit also showed little threshold-only headroom. Test a different representation of payment-pattern similarity instead of repeating tree thresholds or combination weights.
+
+Use an RBF kernel, which assigns greater similarity to nearby standardized patterns. A [Nyström mapping](https://scikit-learn.org/stable/modules/generated/sklearn.kernel_approximation.Nystroem.html) approximates that kernel using a limited set of training reference rows (landmarks). This avoids fitting exact SVC on the full large dataset; [scikit-learn discusses large-sample alternatives](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html). An approximation may lose useful structure; no equivalence to an exact kernel model is claimed.
+
+Keep the previous pattern pipeline: drop absolute Time, log1p nonnegative Amount, and fit StandardScaler on training only. Fix gamma = 1/29, a stated inverse-input-dimension heuristic, not an optimized width. Follow the mapping with C=1 balanced logistic regression, LBFGS, max_iter=1000, seed 42. Record iterations and warnings. Scores remain uncalibrated.
+
+Predeclare exactly two landmark rules. The standard rule randomly chooses up to 512 training rows. The class-balanced rule randomly chooses up to 256 genuine and up to 256 fraudulent training rows, without replacement; it does not fill an underfull class quota. Label-informed selection uses only training labels. Fit Nyström on the selected training basis, then transform the entire original training sample and fit the same classifier without resampling it. This gives 460 basis rows in the first balanced window and 512 in the next two. The different basis sizes are explicit consequences of the fixed quota. Record actual fraud/genuine basis coverage for both rules.
+
+Use the preserved three chronological windows with zero simulated label delay, the same validation FPR and recall targets, and six fits. Freeze every model and threshold before later predictions. Compare against the preserved leaf-5 reference through the existing reconciler, and explicitly carry forward the daily-phase forest's higher-capture observed result (208/251) in the report. A model must stay at or below 0.1% FPR in every period to be eligible. No service promotion or fresh final assessment is implied.
+
+See the [kernel report](../kernel-classifiers.md) for commands and measured results. This fixed comparison tests a bounded kernel/coverage hypothesis; failure does not reject every nonlinear kernel, bandwidth, or approximation size.
