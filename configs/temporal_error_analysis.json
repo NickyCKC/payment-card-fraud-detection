@@ -1,0 +1,9 @@
+{
+  "focus_model": "balanced_random_forest",
+  "comparison_models": ["gradient_boosting", "smote_random_forest"],
+  "primary_false_positive_target": 0.001,
+  "amount_cut_points": [1, 10, 100, 1000],
+  "time_segments": 4,
+  "secondary_focus_window": "window_1",
+  "secondary_false_positive_target": 0.01
+}
