@@ -2,6 +2,8 @@
 
 Completed October 18, 2026. Three fixed candidates were trained on identical chronological partitions of the original card dataset, **without simulated label delay**. All thresholds were frozen on validation before later-block prediction. Gradient boosting remains the validation-selected development baseline; the forests expose useful recall/false-alarm trade-offs. See [Decision 013](decisions/013-common-original-data-benchmark.md) for the predeclared protocol and [reviewed JSON](common-benchmark-results.json) for exact values and fingerprints.
 
+Subsequent [three-window testing](temporal-common-benchmark.md) found the class-weighted forest more consistent at the primary operating setting and made it the next development priority. The original experiment and its validation-selected decision below remain unchanged as historical evidence.
+
 ## What is held constant
 
 All three candidates see the same original Worldline/ULB card transactions and the same 30 inputs. The label is `Class`; no identifier or label is a feature. The chronological boundaries preserve complete `Time` groups. Class counts were inspected during fitting, but no later-block prediction results were used to choose models or thresholds.

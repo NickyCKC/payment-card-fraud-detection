@@ -105,18 +105,26 @@ def export(result):
         for axis, metric in [(axes[0, 0], 'recall'), (axes[0, 1], 'precision'), (axes[1, 1], 'false_positive_rate')]:
             axis.plot(range(len(window_names)), [100 * point[metric] for point in points], marker=marker,
                       color=color, label=labels[name])
+        for position, point in enumerate(points):
+            if point['false_positive_rate'] > target:
+                axes[1, 1].annotate(f'{labels[name]}: {100 * point["false_positive_rate"]:.5f}%',
+                    xy=(position, 100 * point['false_positive_rate']), xytext=(8, 12),
+                    textcoords='offset points', fontsize=8, color=color)
         axes[1, 0].plot(range(len(window_names)), [outcome['average_precision'] for outcome in outcomes],
                         marker=marker, color=color, label=labels[name])
     axes[0, 0].set(title='Fraud caught', ylabel='Recall (%)', ylim=(0, 100))
     axes[0, 1].set(title='Alerts that were fraud', ylabel='Precision (%)', ylim=(0, 100))
     axes[1, 0].set(title='Ranking quality across thresholds', ylabel='Average precision', ylim=(0, 1))
     axes[1, 1].set(title='Actual false-positive rate', ylabel='Genuine payments flagged (%)', ylim=(0, None))
-    axes[1, 1].axhline(target * 100, color='#a00000', linestyle='--', label='Validation ceiling: 0.1%')
+    ceiling = axes[1, 1].axhline(target * 100, color='#a00000', linestyle='--', label='Validation ceiling: 0.1%')
+    highest_fpr = max(runner.primary(result['windows'][window]['models'][name]['evaluation'], target)['false_positive_rate']
+                      for window in window_names for name in model_names)
+    axes[1, 1].set_ylim(0, max(target, highest_fpr) * 125)
     for axis in axes.flat:
         axis.set(xticks=range(len(window_names)), xticklabels=['Window 1', 'Window 2', 'Window 3'])
         axis.grid(alpha=.2)
     axes[0, 0].legend(loc='lower left', fontsize=8)
-    axes[1, 1].legend(loc='upper left', fontsize=8)
+    axes[1, 1].legend(handles=[ceiling], loc='lower left', fontsize=8)
     fig.suptitle('Three chronological development windows | original card data | no label delay\n'
                  'Primary thresholds selected only on each validation block and frozen before evaluation', fontsize=12)
     fig.savefig(runner.ROOT / 'docs/temporal-common-benchmark.png', dpi=170)

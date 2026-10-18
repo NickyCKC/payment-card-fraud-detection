@@ -17,3 +17,9 @@ The [shared benchmark](../common-benchmark.md) found an operating trade-off: gra
 ## Limits and next use
 
 This is further development on a public two-day dataset already inspected. It is not three independent datasets or an untouched final assessment. Training size and fraud mix change over time; therefore differences across windows cannot be attributed solely to drift. A single seed does not characterize training variability. The study can show whether a pattern repeats under these conditions, not establish production suitability or a statistically significant winner. Source, data, dependencies, windows, models, and saved scores are fingerprinted. Results and checks will be recorded in the [temporal benchmark report](../temporal-common-benchmark.md). No candidate is automatically promoted to the original service.
+
+## Outcome
+
+All nine fixed fits completed and were frozen before evaluation. Across 170,886 distinct evaluation payments, including 251 frauds, the weighted forest caught 207 frauds with 98 false alarms (F1 0.7446), boosting 203 with 126 (F1 0.7000), and SMOTE 202 with 112 (F1 0.7150). The weighted forest matched or exceeded boosting's recall and had fewer false alarms in every primary evaluation window. Its primary F1 was best in two windows; SMOTE was best in one. Boosting breached the primary FPR ceiling slightly in Window 1. At the secondary 1% ceiling, the weighted forest failed materially in Window 1 with a 4.02% evaluation FPR, so the primary improvement does not generalize to every threshold.
+
+Prioritize the weighted forest as the next development candidate, retaining boosting as the prior latency reference. No frozen service change. Eighteen score vectors and 72 operating points reconciled; all 100 repository tests passed. The original completed final assessment was not invoked.
