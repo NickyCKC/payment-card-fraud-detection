@@ -1,0 +1,10 @@
+{
+  "reference_run": "reports/temporal-common-benchmark",
+  "reference_model": "balanced_random_forest",
+  "minimum_leaf_sizes": [5, 20],
+  "fit_budget": 6,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0]
+}
