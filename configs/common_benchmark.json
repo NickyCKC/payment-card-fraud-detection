@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "data_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "split_fractions": [0.6, 0.8],
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "smote": {"sampling_strategy": 1.0, "k_neighbors": 5, "random_state": 42},
+  "candidates": [
+    {"name": "gradient_boosting", "kind": "gradient_boosting", "smote": false, "params": {"max_iter": 100, "max_leaf_nodes": 15, "min_samples_leaf": 30, "learning_rate": 0.1, "l2_regularization": 1.0, "class_weight": "balanced", "early_stopping": false, "random_state": 42}},
+    {"name": "balanced_random_forest", "kind": "random_forest", "smote": false, "params": {"n_estimators": 300, "class_weight": "balanced", "random_state": 42, "n_jobs": 4}},
+    {"name": "smote_random_forest", "kind": "random_forest", "smote": true, "params": {"n_estimators": 300, "class_weight": null, "random_state": 42, "n_jobs": 4}}
+  ],
+  "latency": {"batch_sizes": [1, 128], "rounds": 3, "warmup_calls": 20, "single_calls_per_round": 100, "batch_calls_per_round": 30, "threads": 1}
+}
