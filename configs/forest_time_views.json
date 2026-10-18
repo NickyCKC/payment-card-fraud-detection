@@ -1,0 +1,12 @@
+{
+  "scope": "Fixed forest time-representation development comparison; explored original data; zero delay; no v1 promotion",
+  "reference_run": "reports/forest-leaf-experiment",
+  "reference_model": "forest_leaf_5",
+  "fit_budget": 6,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0],
+  "period_seconds": 86400,
+  "time_views": ["drop", "cycle"]
+}
