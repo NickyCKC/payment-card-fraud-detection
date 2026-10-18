@@ -1,0 +1,22 @@
+{
+  "scope": "Fixed regularized XGBoost development comparison on explored original data; zero delay; no v1 promotion",
+  "reference_run": "reports/forest-leaf-experiment",
+  "reference_model": "forest_leaf_5",
+  "xgboost_version": "3.4.1",
+  "fit_budget": 6,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0],
+  "model_params": {
+    "n_estimators": 500, "max_depth": 3, "learning_rate": 0.05,
+    "min_child_weight": 5, "reg_lambda": 10, "reg_alpha": 0,
+    "subsample": 0.8, "colsample_bytree": 0.8, "max_delta_step": 1,
+    "objective": "binary:logistic", "eval_metric": "aucpr",
+    "tree_method": "hist", "device": "cpu", "n_jobs": 4, "random_state": 42
+  },
+  "candidates": [
+    {"name": "xgb_unweighted", "kind": "xgboost", "weighting": "none"},
+    {"name": "xgb_balanced", "kind": "xgboost", "weighting": "training_negative_positive_ratio"}
+  ]
+}
