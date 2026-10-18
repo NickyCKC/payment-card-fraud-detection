@@ -1,5 +1,6 @@
 """Reconcile saved common-benchmark predictions and export reviewed aggregates."""
 # SPDX-License-Identifier: GPL-3.0-only
+import argparse
 import json
 from pathlib import Path
 
@@ -30,6 +31,8 @@ def reconcile(output):
         if digest(output / f'{name}.json') != freeze['checkpoint_hashes'][name]:
             raise ValueError('Frozen checkpoint changed')
         checkpoint = checked_checkpoint(output, name, result['identity'])
+        result['models'][name]['checkpoint_sha256'] = digest(output / f'{name}.json')
+        result['models'][name]['fitted_artifact_hashes'] = checkpoint['artifact_hashes']
         for partition, suffix in [('validation', '.npz'), ('evaluation', '-evaluation.npz')]:
             path = output / f'{name}{suffix}'
             expected = (checkpoint['artifact_hashes'][suffix] if partition == 'validation'
@@ -88,7 +91,10 @@ def export(result):
 
 
 def main():
-    result = reconcile(OUTPUT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=OUTPUT, help='Existing benchmark runtime directory')
+    args = parser.parse_args()
+    result = reconcile(args.output)
     export(result)
     print(f'Reconciled {result["reconciled_score_vectors"]} score vectors; exported reviewed aggregate JSON and figure.')
 

@@ -18,3 +18,7 @@ The [community survey](../kaggle-community-survey.md) reproduced useful methods,
 ## Evidence and limits
 
 Implementation and results are linked in the [common benchmark report](../common-benchmark.md). The dataset has already been explored in earlier experiments. The later block is a development evaluation, **not a newly untouched final test**. One seed and one two-day sample do not establish robustness to future fraud patterns. All labels are treated as available at each chronological boundary with no delay; this deliberately omits real investigation lag. Sampling-based confidence intervals assume independent rows, which payments may violate. The existing frozen v1 model, policy, and final assessment remain unchanged.
+
+## Outcome
+
+All three fixed fits completed. The validation rule selected histogram gradient boosting: 45/57 frauds with 18 false alarms, versus weighted forest 45/57 with 50 and SMOTE forest 44/57 with 23. On later rows, boosting caught 58/75 with 17 false alarms, weighted forest 62/75 with 49, and SMOTE forest 60/75 with 30. All stayed below the primary 0.1% FPR ceiling. Boosting had the best primary F1 and lowest measured prediction latency; the weighted forest had the highest recall and AP. Secondary limits expose further trade-offs and two strict-limit breaches, so there is no universal winner. Keep boosting as the validation-selected development baseline; promote nothing to v1. Six saved score vectors reconciled and all 93 tests passed.
