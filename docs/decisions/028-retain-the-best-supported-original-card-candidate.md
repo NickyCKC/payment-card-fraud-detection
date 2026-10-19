@@ -1,0 +1,13 @@
+# Decision 028: Consolidate evidence and retain the recommended candidate
+
+The user clarified that 100% recall is aspirational. The selection criterion is maximum validated fraud capture with at most 0.1% genuine-payment false positives. Use an observed-period constraint, not a claim of guaranteed future compliance: exclude a recipe if any one chronological evaluation period breaches, then rank the remainder by fraud caught and fewer false alarms as a tie-breaker.
+
+Consolidate 24 primary policies on identical original-card rows across the three disjoint periods. Recompute validation/evaluation confusion counts from fingerprinted scores, verify unchanged bound implementations/checkpoints/model artifacts, and preserve the validation thresholds. Include the predefined seed mean and fixed score/threshold alternatives, but exclude hindsight thresholds and diagnostic unions/intersections. The candidate choice itself uses already observed development outcomes; it is not a fresh final test or a mathematical global optimum.
+
+The daily-relative-phase, class-balanced, leaf-5, 300-tree square-root forest at the original seed 42 is the recommended measured recipe. It catches 208/251 frauds, misses 43, and flags 101/170,635 genuine payments; every period is below 0.1%. Prespecified seed checks confirm the same caught fraud cases. The seed mean is costlier without additional capture and has more false alarms. No more unrelated default-model trials are required to make the current recommendation concrete; a new independent assessment would require additional suitable data.
+
+Retain the unchanged window-3 model and its validation-frozen threshold as a separate original-card candidate. Do not retrain using its observed evaluation period, overwrite policy v1, or imply that a single model produced the three-refit pooled result. Bind its exact binary, input transformer, scorer, versions, ordered inputs, source checkpoint, and recommendation. Provide local CLI scoring, a model bundle outside Git, and a consistency replay against existing saved scores. Reject labels, IDs, malformed inputs, changed artifacts, and incompatible runtime versions before scoring/loading where applicable.
+
+Measure single-row pipeline and validated scoring-call latency under explicit local conditions. Exclude loading, JSON serialization, HTTP, history/state, and durable writes; do not call this full payment-request latency. Scores are uncalibrated and inputs require the original anonymized PCA representation plus dataset-relative time. This cannot be treated as a real-payment deployment.
+
+See the [solution recommendation](../solution-recommendation.md) for evidence, commands, the retained model's own period result, and remaining limits.
