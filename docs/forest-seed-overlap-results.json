@@ -1,0 +1,48 @@
+{
+  "scope": "Diagnostic alert overlap; union/intersection are not eligible operating policies",
+  "reviewed_seed_report_sha256": "96887a0b73fd79357be2d1579c90ef976270076e135228c4d18efe4d9c9a58ca",
+  "member_order": [
+    "forest_time_cycle",
+    "forest_seed_7",
+    "forest_seed_19",
+    "forest_seed_mean"
+  ],
+  "windows": {
+    "window_1": {
+      "frauds": 119,
+      "genuine": 56842,
+      "frauds_caught_by_all": 103,
+      "frauds_caught_by_any": 103,
+      "frauds_missed_by_all": 16,
+      "genuine_flagged_by_all": 44,
+      "genuine_flagged_by_any": 58
+    },
+    "window_2": {
+      "frauds": 57,
+      "genuine": 56906,
+      "frauds_caught_by_all": 44,
+      "frauds_caught_by_any": 44,
+      "frauds_missed_by_all": 13,
+      "genuine_flagged_by_all": 19,
+      "genuine_flagged_by_any": 22
+    },
+    "window_3": {
+      "frauds": 75,
+      "genuine": 56887,
+      "frauds_caught_by_all": 61,
+      "frauds_caught_by_any": 61,
+      "frauds_missed_by_all": 14,
+      "genuine_flagged_by_all": 32,
+      "genuine_flagged_by_any": 60
+    }
+  },
+  "total": {
+    "frauds": 251,
+    "genuine": 170635,
+    "frauds_caught_by_all": 208,
+    "frauds_caught_by_any": 208,
+    "frauds_missed_by_all": 43,
+    "genuine_flagged_by_all": 95,
+    "genuine_flagged_by_any": 140
+  }
+}
