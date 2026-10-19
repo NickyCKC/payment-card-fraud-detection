@@ -1,0 +1,53 @@
+{
+  "scope": "Local inference feasibility; no HTTP or production latency claim",
+  "source_report_sha256": "1fb2f214857e49094eb98225a81363d6a836c4b259c59555e994863df75831dd",
+  "model_sha256": {
+    "forest_time_cycle": "76f2e179bb60e5917fd5d9d1f928a526852f11b9917846baaae0a6be186b1aba",
+    "hugo_lightgbm": "801e98ce162c0d6430b773a0740576f6cbc904e1d9d3ef2e4c37647f2e4e586a",
+    "preda_catboost": "94911cc492d8d0f65df0cd7a53b32955c67a64e4972ca2601756696b3c741bdb",
+    "hugo_features_forest": "62a9e833115d32de3fd3a3cf3e40121cc3fcb5d7a1afcc485e4d3c4ebe456a41"
+  },
+  "portability_evidence_sha256": "b933e2c7c27bf096c07893bf5226f5f0f27f76d477546eef3f66b9d351f261af",
+  "conditions": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python": "3.13.14",
+    "external_versions": {
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10"
+    },
+    "single_row_numeric_inputs": true,
+    "forest_prediction_jobs": 1,
+    "catboost_prediction_threads": 1,
+    "numerical_threads": 1,
+    "warmups_per_model": 10,
+    "timed_calls_per_model": 100,
+    "input_source": "existing window_3 validation numeric matrices, sampled with seed 42",
+    "ordering": "same inputs per model, interleaved randomized model order",
+    "includes": "Recipe-specific row statistics, selected-column/scaler or daily-phase transform plus classifier",
+    "excludes": "Loading, checksum verification, JSON handling, HTTP/network, history/state and durable writes"
+  },
+  "measurements": {
+    "forest_time_cycle": {
+      "calls": 100,
+      "p50_ms": 23.41305,
+      "p95_ms": 80.27869999999999
+    },
+    "hugo_lightgbm": {
+      "calls": 100,
+      "p50_ms": 4.7575,
+      "p95_ms": 13.924199999999999
+    },
+    "preda_catboost": {
+      "calls": 100,
+      "p50_ms": 0.5767,
+      "p95_ms": 2.425385
+    },
+    "hugo_features_forest": {
+      "calls": 100,
+      "p50_ms": 28.45185,
+      "p95_ms": 132.37855499999998
+    }
+  },
+  "source_code_sha256": "6cace0e87867689e631290f334420d916af85a4c0092993cdf45ac28cbe730e0"
+}

@@ -21,7 +21,9 @@ These are synthetic-data and local-machine results. Scores are uncalibrated. The
 
 ## Original-card recommendation
 
-The completed original-card comparison recommends the daily-phase weighted forest: **208/251 frauds caught (82.87% recall), 101/170,635 genuine payments flagged (0.05919% FPR)**, with each of three chronological periods below the user's 0.1% ceiling. This is pooled evidence from three refits on explored data, not one deployment model or an independent final test. A separately retained last-window candidate reproduces its saved scores exactly. See the [recommendation, candidate CLI, bundle, and local timing conditions](docs/solution-recommendation.md).
+The original-card comparison recommends the daily-phase weighted forest: **208/251 frauds caught (82.87% recall), 101/170,635 genuine payments flagged (0.05919% FPR)**, with each of three chronological periods below the user's 0.1% ceiling. This is pooled evidence from three refits on explored data, not one deployment model or an independent final test. A separately retained last-window candidate reproduces its saved scores exactly. See the [recommendation, candidate CLI, bundle, and local timing conditions](docs/solution-recommendation.md).
+
+The subsequent [external implementation study](docs/external-recipe-transfer.md) tested two additional authors' recipes and a direct feature transfer. Both boosting recipes ran within the observed FPR budget; CatBoost was much faster in the local pipeline benchmark, but neither improved fraud capture under the current criterion. The reference model remains selected.
 
 ## Start here
 
@@ -88,7 +90,7 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Isolating split candidate-feature coverage in the leading forest | [Feature coverage](docs/forest-feature-coverage.md) |
 | Predetermined seeds and a fixed equal-weight forest mean | [Seed stability](docs/forest-seed-stability.md) |
 | Selected original-card recipe, retained model, scoring and measured inference | [Solution recommendation](docs/solution-recommendation.md) |
-| New source-native reproductions and matched feature/model transfer (in progress) | [External recipes](docs/external-recipe-transfer.md) |
+| Source-native reproductions, matched transfer and measured latency tradeoffs | [External recipes](docs/external-recipe-transfer.md) |
 | New external-implementation objective and checklist | [External study progress](docs/external-methods-progress.md) |
 | Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |

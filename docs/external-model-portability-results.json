@@ -1,0 +1,92 @@
+{
+  "scope": "Import-path compatibility conversion; no training, threshold change, or new assessment",
+  "source_report_sha256": "1fb2f214857e49094eb98225a81363d6a836c4b259c59555e994863df75831dd",
+  "models": {
+    "window_1": {
+      "hugo_lightgbm": {
+        "source_sha256": "a0cd8177787b670118c0b43b1e352cabddae0c3579fb943b4d84777ec027cdc8",
+        "portable_path": "models/external-recipes/window_1/hugo_lightgbm.joblib",
+        "portable_sha256": "ac2838ba3236db59dc912cd64faa96f4663ff14797b71b9aa2735eaee61db0f2",
+        "validation_rows_matched": 28482,
+        "evaluation_rows_matched": 56961,
+        "all_scores_bit_identical": true
+      },
+      "preda_catboost": {
+        "source_sha256": "3b1dcfba2afbcb14fb09e92155141a36a36c44d764f7592a0e86f3770a497bb8",
+        "portable_path": "models/external-recipes/window_1/preda_catboost.joblib",
+        "portable_sha256": "f730fe0e45959c74ff33a0c9e034e2637d2b99c2f8d361082cc6ad8828839aa5",
+        "validation_rows_matched": 28482,
+        "evaluation_rows_matched": 56961,
+        "all_scores_bit_identical": true
+      },
+      "hugo_features_forest": {
+        "source_sha256": "fd23d0dd45a00a78fc46d9b56c9a4d5c2d3f12db4e765a395479d35048aa9a8f",
+        "portable_path": "models/external-recipes/window_1/hugo_features_forest.joblib",
+        "portable_sha256": "e108c5299394bcb0831dc5cff17dd2cb0e74fabc5e5bf55f720f40be484cc4d8",
+        "validation_rows_matched": 28482,
+        "evaluation_rows_matched": 56961,
+        "all_scores_bit_identical": true
+      }
+    },
+    "window_2": {
+      "hugo_lightgbm": {
+        "source_sha256": "3a47a787284499eac40c08d5e01383d6b3d1774a072e4c722989d7869eb11cea",
+        "portable_path": "models/external-recipes/window_2/hugo_lightgbm.joblib",
+        "portable_sha256": "5328c28803fcf5284d0c2054a868a086987c4325ff55afca19818f176acb002a",
+        "validation_rows_matched": 28479,
+        "evaluation_rows_matched": 56963,
+        "all_scores_bit_identical": true
+      },
+      "preda_catboost": {
+        "source_sha256": "cc5d00b9951b2f2cfae036bbd4a7ea684022469271880f06673cdfa3b4baa6a0",
+        "portable_path": "models/external-recipes/window_2/preda_catboost.joblib",
+        "portable_sha256": "f697c31888537beb8bd3ae08d5d3a6e797805366aeab3a71adb166a43b8e6a06",
+        "validation_rows_matched": 28479,
+        "evaluation_rows_matched": 56963,
+        "all_scores_bit_identical": true
+      },
+      "hugo_features_forest": {
+        "source_sha256": "887c82b759ff3071f308f984a78e1c1ef4babb67be45c4a63ed26cc57541b23a",
+        "portable_path": "models/external-recipes/window_2/hugo_features_forest.joblib",
+        "portable_sha256": "5572bafe14bd33ce999085005052c9e32c7a9b80b7662be560be616f7016e4ef",
+        "validation_rows_matched": 28479,
+        "evaluation_rows_matched": 56963,
+        "all_scores_bit_identical": true
+      }
+    },
+    "window_3": {
+      "hugo_lightgbm": {
+        "source_sha256": "4927a74c3825aeb72dada1e3839571c397780acfa6bd8a2c5b7aca5cb553cf57",
+        "portable_path": "models/external-recipes/window_3/hugo_lightgbm.joblib",
+        "portable_sha256": "801e98ce162c0d6430b773a0740576f6cbc904e1d9d3ef2e4c37647f2e4e586a",
+        "validation_rows_matched": 28481,
+        "evaluation_rows_matched": 56962,
+        "all_scores_bit_identical": true
+      },
+      "preda_catboost": {
+        "source_sha256": "1052d5d3b63658c8202a966b98720d27cb339764feb9acb781384a3e214fa643",
+        "portable_path": "models/external-recipes/window_3/preda_catboost.joblib",
+        "portable_sha256": "94911cc492d8d0f65df0cd7a53b32955c67a64e4972ca2601756696b3c741bdb",
+        "validation_rows_matched": 28481,
+        "evaluation_rows_matched": 56962,
+        "all_scores_bit_identical": true
+      },
+      "hugo_features_forest": {
+        "source_sha256": "409c152527dffa6a84b0a174d6a1f515f0b5567fde8b46c94bab0c51b85eba77",
+        "portable_path": "models/external-recipes/window_3/hugo_features_forest.joblib",
+        "portable_sha256": "62a9e833115d32de3fd3a3cf3e40121cc3fcb5d7a1afcc485e4d3c4ebe456a41",
+        "validation_rows_matched": 28481,
+        "evaluation_rows_matched": 56962,
+        "all_scores_bit_identical": true
+      }
+    }
+  },
+  "verification": {
+    "portable_models": 9,
+    "score_vectors_bit_identical": 18,
+    "fresh_process_exit_code": 0,
+    "fresh_process_has_no_main_RecipeModel_alias": true,
+    "frozen_originals_preserved": true
+  },
+  "source_code_sha256": "e8ad85c3489d7b7276466ef8ce5e8bf300fc1f7fcf8f69abbf57fa9bfe2c9982"
+}

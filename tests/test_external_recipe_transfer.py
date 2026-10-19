@@ -28,13 +28,14 @@ class ExternalRecipeTests(unittest.TestCase):
         return x, y
 
     def test_row_moments_match_source_mean_sample_std_and_skew(self):
-        x = np.zeros((2, 30))
+        x = np.zeros((3, 30))
         x[0, 1:29] = np.arange(28)
         x[1, 1:29] = 7
+        x[2, 28] = 28
         frame = source_frame(x)
-        np.testing.assert_allclose(frame.V_mean, [13.5, 7])
-        np.testing.assert_allclose(frame.V_std, [np.std(np.arange(28), ddof=1), 0], rtol=1e-6)
-        np.testing.assert_allclose(frame.V_skew, [0, 0], atol=1e-6)
+        np.testing.assert_allclose(frame.V_mean, [13.5, 7, 1])
+        np.testing.assert_allclose(frame.V_std, [np.std(np.arange(28), ddof=1), 0, np.sqrt(28)], rtol=1e-6)
+        np.testing.assert_allclose(frame.V_skew, [0, 0, np.sqrt(28)], rtol=1e-6, atol=1e-6)
         self.assertTrue(all(dtype == np.float32 for dtype in frame.dtypes))
         self.assertEqual(x[0, 1], 0)
 
