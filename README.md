@@ -88,13 +88,15 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Isolating split candidate-feature coverage in the leading forest | [Feature coverage](docs/forest-feature-coverage.md) |
 | Predetermined seeds and a fixed equal-weight forest mean | [Seed stability](docs/forest-seed-stability.md) |
 | Selected original-card recipe, retained model, scoring and measured inference | [Solution recommendation](docs/solution-recommendation.md) |
+| New source-native reproductions and matched feature/model transfer (in progress) | [External recipes](docs/external-recipe-transfer.md) |
+| New external-implementation objective and checklist | [External study progress](docs/external-methods-progress.md) |
 | Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 165 tests pass locally, including 98 new experiment checks. Portable mode includes 151 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 171 tests pass locally, including 104 new experiment checks. Portable mode includes 157 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
 
 ## Repository structure
 

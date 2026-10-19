@@ -1,0 +1,5 @@
+-r requirements-boosting.txt
+lightgbm==4.7.0
+catboost==1.2.10
+graphviz==0.21
+plotly==7.1.0

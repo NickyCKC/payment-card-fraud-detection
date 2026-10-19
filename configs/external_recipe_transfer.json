@@ -1,0 +1,38 @@
+{
+  "scope": "Two pinned community recipes and transfer of training-only feature processing to the current forest; explored original data; zero delay",
+  "reference_run": "reports/forest-time-views",
+  "reference_model": "forest_time_cycle",
+  "fit_budget": 9,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0],
+  "library_versions": {"lightgbm": "4.7.0", "catboost": "1.2.10"},
+  "sources": {
+    "hugo": {
+      "ref": "hmatalonga/credit-card-fraud-detection-with-lightgbm",
+      "version": 8,
+      "source_sha256": "37cf763def77db9e58415b58ddab33fcddee988f974f3d147ac73aab8e73c44e",
+      "local_path": "reports/external-methods/sources/hugo-lightgbm.json",
+      "cells": [5, 7, 23, 24, 28, 30, 35, 38, 40, 47, 50],
+      "license": "Apache-2.0",
+      "scope": "Final preset-parameter modeling path; native shuffle/stratified split retained separately. EDA, unused hyperparameter search and double-scaled baseline CV excluded."
+    },
+    "preda": {
+      "ref": "gpreda/credit-card-fraud-detection-predictive-models",
+      "version": 34,
+      "source_sha256": "1c2bc48a4842f4ff59025de2ccf56502d7560ab78bda54bce395b064bef62319",
+      "local_path": "reports/kaggle-survey/sources/gpreda__credit-card-fraud-detection-predictive-models.json",
+      "cells": [3, 50, 52, 82, 83, 85, 89, 91],
+      "license": "Apache-2.0",
+      "scope": "Original CatBoost configuration and native validation population; no full-notebook execution claim."
+    }
+  },
+  "hugo_params": {"n_estimators": 500, "learning_rate": 0.01, "max_depth": 8, "colsample_bytree": 0.6, "random_state": 1, "n_jobs": 4, "verbosity": -1},
+  "preda_params": {"iterations": 500, "learning_rate": 0.02, "depth": 12, "eval_metric": "AUC", "random_seed": 2018, "bagging_temperature": 0.2, "od_type": "Iter", "metric_period": 50, "od_wait": 100, "thread_count": 4, "allow_writing_files": false, "verbose": false},
+  "candidates": [
+    {"name": "hugo_lightgbm", "kind": "hugo_lightgbm"},
+    {"name": "preda_catboost", "kind": "preda_catboost"},
+    {"name": "hugo_features_forest", "kind": "hugo_features_forest"}
+  ]
+}

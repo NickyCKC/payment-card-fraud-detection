@@ -23,3 +23,9 @@ The community survey executes selected original sections from [Gabriel Preda's p
 ## Optional regularized boosting dependency
 
 The new boosting experiment uses [XGBoost](https://github.com/dmlc/xgboost), an Apache-2.0 dependency pinned separately in `requirements-boosting.txt`. Its [PyPI distribution](https://pypi.org/project/xgboost/3.4.1/) and installed package retain upstream notices. No library source or binary is committed here. The experiment is newly authored and uses the [official parameter documentation](https://xgboost.readthedocs.io/en/stable/parameter.html); it does not copy a new external notebook.
+
+## Additional pinned community recipe transfer
+
+The new study independently implements the final preset LightGBM/feature-selection recipe from [Hugo Matalonga](https://www.kaggle.com/code/hmatalonga/credit-card-fraud-detection-with-lightgbm), version 8, and the previously excluded CatBoost section from [Gabriel Preda](https://www.kaggle.com/code/gpreda/credit-card-fraud-detection-predictive-models), version 34. Both Kaggle pages identify Apache 2.0; a copy of that license is retained at `third_party/kaggle_credit_fraud/LICENSE`. Source hashes, cell scope and adaptations are recorded in `configs/external_recipe_transfer.json`; downloaded originals remain under ignored reports. Original authors retain attribution; no full-notebook execution claim is made for these independent recipe implementations.
+
+Optional external libraries are [LightGBM 4.7.0](https://github.com/lightgbm-org/LightGBM/tree/v4.7.0), under its [MIT license](https://github.com/lightgbm-org/LightGBM/blob/v4.7.0/LICENSE), and [CatBoost 1.2.10](https://github.com/catboost/catboost/tree/v1.2.10), under its [Apache-2.0 license](https://github.com/catboost/catboost/blob/v1.2.10/LICENSE). Their installed distributions preserve notices; no library binary/source is redistributed in Git. Dependencies and graphing support are pinned in `requirements-external.txt`.
