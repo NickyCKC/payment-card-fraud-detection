@@ -2,7 +2,7 @@
 
 ## Continuing objective
 
-Maximize validated fraud recall while flagging **at most 0.1% of genuine payments (one in 1,000)**. The user clarified that 100% recall is the aspiration, not a required pass condition. Apply the ceiling in every observed period; pooled results alone do not establish eligibility. The goal remains active while comparing the strongest supported solution. No current experiment guarantees future performance or establishes a global optimum.
+Maximize validated fraud recall while flagging **at most 0.1% of genuine payments (one in 1,000)**. The user clarified that 100% recall is the aspiration, not a required pass condition. Apply the ceiling in every observed period; pooled results alone do not establish eligibility. The comparative search now has a retained recommendation under this clarified criterion; the completion evidence is recorded below. No current experiment guarantees future performance or establishes a global optimum.
 
 Earlier entries below record the search when full capture was treated as a joint pass condition. That historical interpretation has been superseded by the clarification above; the actual measured counts and rejected FPR breaches remain valid.
 
@@ -17,7 +17,7 @@ The previous error-analysis milestone was **progress**: committed source, aggreg
 - [x] Complete six new fits and freeze validation decisions.
 - [x] Reconcile later predictions, compare to the preserved reference, and quantify the full-recall FPR gap.
 - [x] Use that evidence to choose the next model or representation experiment: regularized boosting.
-- [ ] Find and independently verify a solution that meets the full objective; do not claim this is complete based only on partial development gains.
+- [x] Select and independently reconcile the strongest measured policy under the clarified recall/FPR criterion; preserve all assessment limits in the final recommendation.
 
 See the [leaf experiment](forest-leaf-experiment.md) for its protocol, commands, and resulting evidence. Data here is the already explored original anonymized card dataset with zero simulated label delay. A separate longer-period dataset is still needed to support broader generalization claims.
 
@@ -77,10 +77,24 @@ The [seed stability comparison](forest-seed-stability.md) completed six addition
 
 All 18 member/reference vectors, six reconstructed/persisted mean vectors, and 204 operating points independently reconcile. A separate read-only overlap audit confirms identical caught fraud cases and reports genuine-alert variation. Its union/intersection values are diagnostics, not eligible newly selected policies. All 158 local tests pass. Model binaries, row-level outputs, source identities, and the original service remain preserved.
 
-## Next available action
+## Recommendation and retained candidate completed
 
-The current goal continuation is **progress**: an explicit stability hypothesis was tested, a costlier mean was rejected, and exact case overlap confirmed the capture result across predetermined seeds. No blocking condition has been established.
+The [consolidated recommendation](solution-recommendation.md) ranks 24 primary policies on the same chronological original-card periods using the user's clarified maximum-recall/0.1% criterion. Sixteen remain within the ceiling in every period; eight fail. Source/checkpoint/model hashes and all 144 primary validation/evaluation operating points reconcile. The original seed-42 daily-phase forest wins: 208/251 frauds, 101/170,635 false alarms, no period breach. The three predetermined seeds and fixed mean catch exactly the same fraud cases, while the original has fewer false alarms.
 
-Next consolidate the completed candidate comparisons into a concrete recommendation under the user's maximum-recall/0.1% criterion. Preserve the selected model and threshold separately, verify scoring consistency against already recorded scores, and measure its inference conditions before making speed claims. Clearly distinguish the three-refit recipe's pooled evidence from a single retained model's own period result. Do not retrain on the observed evaluation period or call a consistency replay a fresh assessment.
+The unchanged third-window model and its validation threshold 0.24133462643326994 are retained separately as original-card-candidate-v1. It reproduces all 56,962 previously recorded scores and review flags bit for bit. Its own observed period result is 61/75 frauds and 33/56,887 false alarms; it must not inherit the three-refit pooled result as single-model performance. No training on evaluation rows or new final assessment was performed.
 
-The goal remains active pending that reviewable selected solution. The daily-phase forest is the highest-capture eligible development recipe observed (208/251 frauds, 101 false alarms, 0.05919% FPR, no period breach). This is not a global optimum or independently confirmed production solution. Longer-period independent validation remains needed for broader claims.
+A strict local scorer, frozen input/version/checksum manifest, ignored model bundle, and artificial example are implemented. A checked temporary restoration and fresh Python process import the scorer and transformer from the bundle and reproduce the same example output. Local single-row pipeline and validated-call timings are recorded with exclusions; they are not HTTP or full-request latency. The original synthetic service and frozen assessment remain verified. All 165 local tests pass.
+
+## Completion audit for the clarified project objective
+
+| Requirement | Current evidence |
+| --- | --- |
+| Maximize measured fraud capture under the genuine-payment false-positive ceiling | 24-policy score reconciliation selects the highest capture among eligible cases, then fewer false alarms |
+| At most 0.1% FPR in each observed period | Selected policy records 48/56,842, 20/56,906, and 33/56,887 false alarms; all pass |
+| Treat full recall as aspirational without hiding misses | 208/251 caught and 43 missed are explicit; higher-capture budget violators are rejected |
+| Use validation thresholds and preserve honest assessment scope | All thresholds remain frozen; selection and consistency replay are labeled development evidence on explored data |
+| Provide a concrete reproducible selected solution | Separate exact model, threshold, input contract, scorer, bundle, checksum/version checks, CLI smoke, and fresh-process restoration pass |
+| Preserve original service, source/data boundaries, and privacy | Policy v1 verifies, final evaluator is not invoked, and raw data/models/row scores/logs remain outside Git |
+| Verify implementation and reporting | 165 tests, independent confusion-matrix checks, source/model hashes, exact score/flag replay, and checked documentation links |
+
+This completes the current comparative search and retained project recommendation under the user's clarified criterion. It does not establish a global optimum, guarantee future FPR, capture every fraud, provide independent longer-period confirmation, or deploy real-payment processing. Those would require additional suitable data and separately stated operational requirements. No further work is claimed complete merely from the current tests or model scores.

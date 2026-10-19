@@ -1,0 +1,64 @@
+{
+  "candidate_id": "original-card-candidate-v1",
+  "scope": "Explored original-card benchmark candidate; no live-payment deployment",
+  "model_path": "models/original-card-candidate-v1/model.joblib",
+  "threshold": 0.24133462643326994,
+  "comparison": ">=",
+  "ordered_inputs": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "score_semantics": "Uncalibrated class-weighted forest score; review flag is simulated",
+  "time_semantics": "Seconds since dataset start; 86400-second phase is not verified local hour-of-day",
+  "source": {
+    "run": "reports/forest-time-views",
+    "window": "window_3",
+    "model": "forest_time_cycle",
+    "checkpoint_sha256": "4ae0f0e93ff14de58500b27efc4297ec37d2cce3c48638033aa7028200f05310",
+    "selection_sha256": "ffd88db2704b72f56ea9c7f6cccb548770038b1116c2fc57415b36e1a60c92ac"
+  },
+  "rows": {
+    "train": 199364,
+    "validation": 28481,
+    "evaluation": 56962
+  },
+  "files_sha256": {
+    "models/original-card-candidate-v1/model.joblib": "76f2e179bb60e5917fd5d9d1f928a526852f11b9917846baaae0a6be186b1aba",
+    "scripts/time_representation.py": "21a8c59925847cb7515e2a0f5f6ca4317a899b9baf63aadb6978f9c8ab371c16",
+    "scripts/original_card_candidate.py": "7a7b1c052485281b587aea3e9373b0f05f19127d927f7a82b465c06901cacacc"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "bundle_sha256": "aa72ebaa3d0aea3f411b4aaaafb5eb6cf553918d00497d85d1ce427332dd4cdd",
+  "fresh_process_exit_code": 0,
+  "isolated_bundle_directory": true,
+  "source_checkout_not_on_PYTHONPATH": true,
+  "scorer_and_transformer_imported_from_restored_bundle": true,
+  "same_score_threshold_and_review_flag": true,
+  "input": "Artificial example features; not a real dataset row",
+  "source_code_sha256": "230a0c6bf5829c4e3141dde53bae2e94feb4183582766e54759acd9e85bb857a"
+}

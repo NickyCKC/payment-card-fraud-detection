@@ -107,9 +107,14 @@ def main():
         if set(archive.namelist()) != set(members) or archive.testzip() is not None:
             raise ValueError('Candidate bundle contents disagree')
         for relative in members:
-            if archive.read(relative) != (ROOT / relative).read_bytes():
+            archived, current_bytes = archive.read(relative), (ROOT / relative).read_bytes()
+            if relative != relative_model:
+                archived, current_bytes = archived.replace(b'\r\n', b'\n'), current_bytes.replace(b'\r\n', b'\n')
+            if archived != current_bytes:
                 raise ValueError(f'Candidate bundle content changed: {relative}')
-    output = {'candidate_id': policy['candidate_id'], 'policy_sha256': base.digest(policy_path),
+    output = {'candidate_id': policy['candidate_id'],
+        'preparation_source_sha256': base.digest(ROOT / 'scripts/prepare_original_card_candidate.py'),
+        'policy_sha256': base.digest(policy_path),
         'model_sha256': expected_hash, 'bundle_path': str(bundle.relative_to(ROOT)), 'bundle_sha256': base.digest(bundle),
         'consistency_replay': {'scope': 'Previously observed window_3 scores only; not a new accuracy assessment',
             'rows': len(y), 'all_scores_bit_identical': True, 'all_review_flags_identical': True},

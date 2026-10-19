@@ -19,6 +19,10 @@ The system calculates customer and terminal histories using only information ava
 
 These are synthetic-data and local-machine results. Scores are uncalibrated. The final result was preserved without tuning the model or threshold afterward. See the [final assessment](docs/final-assessment.md), [model comparison](docs/model-comparison.md), and [service measurements](docs/scoring-api.md).
 
+## Original-card recommendation
+
+The completed original-card comparison recommends the daily-phase weighted forest: **208/251 frauds caught (82.87% recall), 101/170,635 genuine payments flagged (0.05919% FPR)**, with each of three chronological periods below the user's 0.1% ceiling. This is pooled evidence from three refits on explored data, not one deployment model or an independent final test. A separately retained last-window candidate reproduces its saved scores exactly. See the [recommendation, candidate CLI, bundle, and local timing conditions](docs/solution-recommendation.md).
+
 ## Start here
 
 Use **Windows x64 and Python 3.13.14**. An existing working checkout has its local frozen artifacts. A fresh clone also needs the retained artifact bundle because the original model binary is deliberately outside Git.
@@ -79,17 +83,18 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Genuine-score budget calibration and conditional statistical margin | [Threshold calibration](docs/genuine-score-calibration.md) |
 | Isolating elapsed, omitted, and cyclic time in the strongest forest | [Time-feature comparison](docs/forest-time-views.md) |
 | Threshold-transfer gap versus fixed-model ranking limits | [Ranking headroom](docs/ranking-headroom.md) |
-| Fixed mean/maximum forest?XGBoost score combinations | [Score combinations](docs/score-combination.md) |
+| Fixed mean/maximum forest-XGBoost score combinations | [Score combinations](docs/score-combination.md) |
 | Smooth RBF similarity and training fraud-landmark coverage | [Kernel classifiers](docs/kernel-classifiers.md) |
 | Isolating split candidate-feature coverage in the leading forest | [Feature coverage](docs/forest-feature-coverage.md) |
 | Predetermined seeds and a fixed equal-weight forest mean | [Seed stability](docs/forest-seed-stability.md) |
-| Continuing objective, strongest evidence, and remaining work | [Optimization progress](docs/optimization-progress.md) |
+| Selected original-card recipe, retained model, scoring and measured inference | [Solution recommendation](docs/solution-recommendation.md) |
+| Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 158 tests pass locally, including 91 new experiment checks. Portable mode includes 144 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 165 tests pass locally, including 98 new experiment checks. Portable mode includes 151 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
 
 ## Repository structure
 

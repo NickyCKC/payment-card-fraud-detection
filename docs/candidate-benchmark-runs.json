@@ -1,0 +1,56 @@
+{
+  "scope": "Two actual local preparation benchmarks; percentiles kept separate, not pooled",
+  "model_sha256": "76f2e179bb60e5917fd5d9d1f928a526852f11b9917846baaae0a6be186b1aba",
+  "policy_sha256": "41a75a2a4e8ad243bf8db385c8ca8e2b478192b9ab68b1a36cf5a3159214e5bd",
+  "conditions": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "versions": {
+      "python": "3.13.14",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    },
+    "forest_jobs": 1,
+    "numerical_threads": 1,
+    "rows_per_call": 1,
+    "rounds": 3,
+    "warmup_calls_per_kind": 20,
+    "samples_from": "existing window_3 validation numeric inputs",
+    "exclusions": "Model/checksum loading, JSON parsing/serialization, HTTP, networking, history/state, and durable writes"
+  },
+  "runs": [
+    {
+      "name": "initial retention",
+      "preparation_source_sha256": "1c2420fc010b1eaae6378c6cf02dc6d866a25c047c5f966c0b2492ff3ed175bb",
+      "measurements": {
+        "pipeline": {
+          "calls": 300,
+          "p50_ms": 25.255000000000003,
+          "p95_ms": 125.17136000000002
+        },
+        "validated_scoring_call": {
+          "calls": 300,
+          "p50_ms": 26.40135,
+          "p95_ms": 135.45341000000002
+        }
+      }
+    },
+    {
+      "name": "existing-artifact retention rerun",
+      "preparation_source_sha256": "19780ceb5c1411e1bd573f567c87932be20c915e345454eccdfb4e8f50d921c1",
+      "measurements": {
+        "pipeline": {
+          "calls": 300,
+          "p50_ms": 24.17635,
+          "p95_ms": 113.803735
+        },
+        "validated_scoring_call": {
+          "calls": 300,
+          "p50_ms": 22.68855,
+          "p95_ms": 102.54977000000002
+        }
+      }
+    }
+  ]
+}
