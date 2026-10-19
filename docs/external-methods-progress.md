@@ -13,7 +13,7 @@ Two source-pinned implementation paths: Hugo Matalonga's LightGBM/row-statistics
 - [x] Pin optional dependencies without changing core frozen versions; verify imports, toy fits, pip check and existing model integrity.
 - [x] Implement training-only row statistics/correlation selection and verify that classifier fitting retains all training rows.
 - [x] Implement native split/default-decision reproductions and predeclare nine matched chronological fits.
-- [ ] Complete and reconcile both native recipe runs, preserving their distinct populations and metric semantics.
+- [x] Complete and reconcile both native recipe runs, preserving their distinct populations and metric semantics.
 - [ ] Complete nine chronological fits and freeze every model/threshold before later predictions.
 - [ ] Evaluate once, independently reconcile score vectors and constraints, and compare to the preserved reference.
 - [ ] Explain technical feasibility, FPR eligibility, any measured benefit of transfer, limitations and resulting adoption decision.
@@ -21,6 +21,8 @@ Two source-pinned implementation paths: Hugo Matalonga's LightGBM/row-statistics
 
 ## Current authoritative state
 
-Sources are available locally at pinned hashes; the new libraries and six focused checks pass. Native row counts match source choices: Hugo train 227,845/394 frauds and test 56,962/98; Preda train 182,276/290 and validation 45,569/102, with its test unused. No source-native or matched real-data model fits have yet completed for this new study. The [implementation report](external-recipe-transfer.md) holds commands and protocol details. Source snapshots, model binaries, row-level scores and logs stay ignored.
+Both source-native recipe runs completed and independently reconcile. Hugo's final LightGBM path catches 79/98 frauds with five false alarms on its 56,962-payment stratified test. Preda's CatBoost catches 73/102 with four false alarms on its 45,569-payment validation population. Native default decisions, hard-prediction metric semantics and continuous-score metrics are kept separate. Full 500-tree budgets are preserved; no Python training warnings were recorded. All 171 local tests pass.
 
-The preceding goal turn completed the earlier selection and retained-model task. This turn makes progress on the new goal through source inspection, implementation and verified protocol preparation. There is no blocking condition. A fit/evaluation is not considered running unless its live process/session is confirmed.
+The matched chronological fit process is live, with verified checkpoints for the completed models. Its fixed configurations and nine-fit budget are unchanged. No new chronological evaluation has begun. On continuation, inspect the actual process/session and logs; resume fitting from verified checkpoints only if the process is terminal/missing, never merely because an observation timed out. Source snapshots, model binaries, row-level scores and logs stay ignored.
+
+The turn makes progress through new source inspection, implementation, verified native outcomes and ongoing matched real-data fits. There is no blocking condition. The [implementation report](external-recipe-transfer.md) holds source provenance, commands, native metrics and the eventual transfer decision.

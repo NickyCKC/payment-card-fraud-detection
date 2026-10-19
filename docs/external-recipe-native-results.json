@@ -1,0 +1,590 @@
+{
+  "identity": {
+    "data_identity": {
+      "config": {
+        "seed": 42,
+        "data_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "split_fractions": [
+          0.6,
+          0.8
+        ],
+        "label_delay_days": 0,
+        "primary_false_positive_target": 0.001,
+        "false_positive_targets": [
+          0.0001,
+          0.001,
+          0.005,
+          0.01
+        ],
+        "smote": {
+          "sampling_strategy": 1.0,
+          "k_neighbors": 5,
+          "random_state": 42
+        },
+        "candidates": [
+          {
+            "name": "gradient_boosting",
+            "kind": "gradient_boosting",
+            "smote": false,
+            "params": {
+              "max_iter": 100,
+              "max_leaf_nodes": 15,
+              "min_samples_leaf": 30,
+              "learning_rate": 0.1,
+              "l2_regularization": 1.0,
+              "class_weight": "balanced",
+              "early_stopping": false,
+              "random_state": 42
+            }
+          },
+          {
+            "name": "balanced_random_forest",
+            "kind": "random_forest",
+            "smote": false,
+            "params": {
+              "n_estimators": 300,
+              "class_weight": "balanced",
+              "random_state": 42,
+              "n_jobs": 4
+            }
+          },
+          {
+            "name": "smote_random_forest",
+            "kind": "random_forest",
+            "smote": true,
+            "params": {
+              "n_estimators": 300,
+              "class_weight": null,
+              "random_state": 42,
+              "n_jobs": 4
+            }
+          }
+        ],
+        "latency": {
+          "batch_sizes": [
+            1,
+            128
+          ],
+          "rounds": 3,
+          "warmup_calls": 20,
+          "single_calls_per_round": 100,
+          "batch_calls_per_round": 30,
+          "threads": 1
+        }
+      },
+      "splits": {
+        "window_1": {
+          "train": {
+            "rows": 85439,
+            "time_min": 0.0,
+            "time_max": 60775.0,
+            "row_indices_sha256": "3544f7d040aa7c4435e6318f5bfcd17eba0ef928bdb989b360da40d59bfd7049"
+          },
+          "validation": {
+            "rows": 28482,
+            "time_min": 60776.0,
+            "time_max": 73260.0,
+            "row_indices_sha256": "daf4e2023eedb971d76eb6aca6dcb3d11308cf3b22e6f9737e975162e7be563a"
+          },
+          "evaluation": {
+            "rows": 56961,
+            "time_min": 73261.0,
+            "time_max": 120395.0,
+            "row_indices_sha256": "9c72401b24c6d65a39a10f2fb3a8bacda370b11891f205945e014574eb5e383f"
+          }
+        },
+        "window_2": {
+          "train": {
+            "rows": 142403,
+            "time_min": 0.0,
+            "time_max": 84691.0,
+            "row_indices_sha256": "b364046c8a98895ad8530c2ba9b492581b197c8ef8a1603dadf973cbc26c309e"
+          },
+          "validation": {
+            "rows": 28479,
+            "time_min": 84692.0,
+            "time_max": 120395.0,
+            "row_indices_sha256": "b235bd94ea45df6a831579b4b62de732ab96697b41f783ebcd9db2e96ca9a6a9"
+          },
+          "evaluation": {
+            "rows": 56963,
+            "time_min": 120396.0,
+            "time_max": 145247.0,
+            "row_indices_sha256": "0335bfe70c57117e519165eda83d82556084d44255502322c4a6079fdad37430"
+          }
+        },
+        "window_3": {
+          "train": {
+            "rows": 199364,
+            "time_min": 0.0,
+            "time_max": 132928.0,
+            "row_indices_sha256": "adee7a9edab0bacfd0042e36b78d49ac462d527889eacbf560ca38af90131c6c"
+          },
+          "validation": {
+            "rows": 28481,
+            "time_min": 132929.0,
+            "time_max": 145247.0,
+            "row_indices_sha256": "4bd8f23994b3ce3fda8a13f3a5c7c58ce0792f58f6b0434ec6c24458c5e96198"
+          },
+          "evaluation": {
+            "rows": 56962,
+            "time_min": 145248.0,
+            "time_max": 172792.0,
+            "row_indices_sha256": "56e396613f17dc6351a602bfc41a0119d481100422852195729c279781b19795"
+          }
+        }
+      },
+      "features": [
+        "Time",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17",
+        "V18",
+        "V19",
+        "V20",
+        "V21",
+        "V22",
+        "V23",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "Amount"
+      ],
+      "source_hashes": {
+        "scripts/run_common_benchmark.py": "1fdf1b995c258a5f69abfbc8ccefa5220953f30ce7360e370affdb0a5a343b2b",
+        "scripts/run_baselines.py": "ce072034647a36ca5457d5beb13de7590be244edba1d7aae7e983b8615324e27",
+        "scripts/compare_models.py": "b28e9c0c7ec05e4c6722dbdfdfcfec48a11338aff032b0aee60b9290e4a31305",
+        "configs/common_benchmark.json": "84faf7fdbf8646296065dc10784322a1004899412f259ff33e87f6bf60c9bdc9",
+        "scripts/run_temporal_common_benchmark.py": "9b9809fbc77f39a161d84bcfe39c6b08a6b74e32d3f049f0064fdd555e4f83cd",
+        "configs/temporal_common_benchmark.json": "ace688d6cecff3d221df6b983e7b13cfa2499d0426b2bf908437c6e377a5e22f",
+        "requirements-experiments.txt": "d92521d41dcf3e7afb7d4a5d9d302e952215333878061efeac224a9af8a9785e",
+        "requirements.txt": "750c566c6f750cf84de56f8f09d52324538a73349ed34e201c164d811728123e"
+      },
+      "versions": {
+        "python": "3.13.14",
+        "numpy": "2.5.4",
+        "pandas": "3.0.6",
+        "scikit-learn": "1.9.1",
+        "imbalanced-learn": "0.14.2",
+        "joblib": "1.6.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.7.0"
+      },
+      "window_protocol": {
+        "base_config": "configs/common_benchmark.json",
+        "label_delay_days": 0,
+        "fit_budget": 9,
+        "primary_false_positive_target": 0.001,
+        "false_positive_targets": [
+          0.0001,
+          0.001,
+          0.005,
+          0.01
+        ],
+        "windows": [
+          {
+            "name": "window_1",
+            "train_end": 0.3,
+            "validation_end": 0.4,
+            "evaluation_end": 0.6
+          },
+          {
+            "name": "window_2",
+            "train_end": 0.5,
+            "validation_end": 0.6,
+            "evaluation_end": 0.8
+          },
+          {
+            "name": "window_3",
+            "train_end": 0.7,
+            "validation_end": 0.8,
+            "evaluation_end": 1.0
+          }
+        ]
+      }
+    },
+    "protocol": {
+      "scope": "Two pinned community recipes and transfer of training-only feature processing to the current forest; explored original data; zero delay",
+      "reference_run": "reports/forest-time-views",
+      "reference_model": "forest_time_cycle",
+      "fit_budget": 9,
+      "label_delay_days": 0,
+      "primary_false_positive_target": 0.001,
+      "false_positive_targets": [
+        0.0001,
+        0.001,
+        0.005,
+        0.01
+      ],
+      "recall_targets": [
+        0.9,
+        0.95,
+        0.99,
+        1.0
+      ],
+      "library_versions": {
+        "lightgbm": "4.7.0",
+        "catboost": "1.2.10"
+      },
+      "sources": {
+        "hugo": {
+          "ref": "hmatalonga/credit-card-fraud-detection-with-lightgbm",
+          "version": 8,
+          "source_sha256": "37cf763def77db9e58415b58ddab33fcddee988f974f3d147ac73aab8e73c44e",
+          "local_path": "reports/external-methods/sources/hugo-lightgbm.json",
+          "cells": [
+            5,
+            7,
+            23,
+            24,
+            28,
+            30,
+            35,
+            38,
+            40,
+            47,
+            50
+          ],
+          "license": "Apache-2.0",
+          "scope": "Final preset-parameter modeling path; native shuffle/stratified split retained separately. EDA, unused hyperparameter search and double-scaled baseline CV excluded."
+        },
+        "preda": {
+          "ref": "gpreda/credit-card-fraud-detection-predictive-models",
+          "version": 34,
+          "source_sha256": "1c2bc48a4842f4ff59025de2ccf56502d7560ab78bda54bce395b064bef62319",
+          "local_path": "reports/kaggle-survey/sources/gpreda__credit-card-fraud-detection-predictive-models.json",
+          "cells": [
+            3,
+            50,
+            52,
+            82,
+            83,
+            85,
+            89,
+            91
+          ],
+          "license": "Apache-2.0",
+          "scope": "Original CatBoost configuration and native validation population; no full-notebook execution claim."
+        }
+      },
+      "hugo_params": {
+        "n_estimators": 500,
+        "learning_rate": 0.01,
+        "max_depth": 8,
+        "colsample_bytree": 0.6,
+        "random_state": 1,
+        "n_jobs": 4,
+        "verbosity": -1
+      },
+      "preda_params": {
+        "iterations": 500,
+        "learning_rate": 0.02,
+        "depth": 12,
+        "eval_metric": "AUC",
+        "random_seed": 2018,
+        "bagging_temperature": 0.2,
+        "od_type": "Iter",
+        "metric_period": 50,
+        "od_wait": 100,
+        "thread_count": 4,
+        "allow_writing_files": false,
+        "verbose": false
+      },
+      "candidates": [
+        {
+          "name": "hugo_lightgbm",
+          "kind": "hugo_lightgbm"
+        },
+        {
+          "name": "preda_catboost",
+          "kind": "preda_catboost"
+        },
+        {
+          "name": "hugo_features_forest",
+          "kind": "hugo_features_forest"
+        }
+      ]
+    },
+    "sources": {
+      "hugo": {
+        "version": 8,
+        "source_sha256": "37cf763def77db9e58415b58ddab33fcddee988f974f3d147ac73aab8e73c44e",
+        "ref": "hmatalonga/credit-card-fraud-detection-with-lightgbm"
+      },
+      "preda": {
+        "version": 34,
+        "source_sha256": "1c2bc48a4842f4ff59025de2ccf56502d7560ab78bda54bce395b064bef62319",
+        "ref": "gpreda/credit-card-fraud-detection-predictive-models"
+      }
+    },
+    "versions": {
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10"
+    },
+    "source_hashes": {
+      "scripts/reproduce_external_recipes.py": "8eb0208fbf68517e28bb21eea5c43f0ce5a3951066df0212ebb23e38fd8d0eec",
+      "scripts/run_external_recipe_transfer.py": "66d4232099469be3313bb46f1644576204887d0db47e2430961d95861f164070",
+      "scripts/external_recipe_features.py": "811236bc96e30e162431854c803d0a597ae824e3faa05edf7dee5a180e4b586f",
+      "configs/external_recipe_transfer.json": "b69284b28ee492003c2ce3dfda3db8e428b54756b7e677139c4aeb6650d5eb20",
+      "requirements-external.txt": "62be86929abdafd58ff1726bd7c1b8c5b8a00bb3a185aae112daa6e558e845fa"
+    }
+  },
+  "freeze_sha256": "248779f9b1788cdd37de2e3eefee07c22400ce3fba11cb79f3b2570e81873e37",
+  "scope": "Independent recipe implementation with current pinned libraries; not full native notebook execution or historical byte equivalence",
+  "models": {
+    "hugo_lightgbm": {
+      "population": "Author stratified test",
+      "training": {
+        "rows_before": 227845,
+        "rows_after": 227845,
+        "frauds_after": 394,
+        "fit_seconds_including_feature_selection": 4.693127900012769,
+        "warnings": [],
+        "scope": "Every supplied training row fits the classifier; any RUS is for feature selection only",
+        "fitted_trees": 500,
+        "resolved_classifier_parameters_at_serialization": {
+          "boosting_type": "gbdt",
+          "class_weight": null,
+          "colsample_bytree": 0.6,
+          "importance_type": "split",
+          "learning_rate": 0.01,
+          "max_depth": 8,
+          "min_child_samples": 20,
+          "min_child_weight": 0.001,
+          "min_split_gain": 0.0,
+          "n_estimators": 500,
+          "n_jobs": 1,
+          "num_leaves": 31,
+          "objective": null,
+          "random_state": 1,
+          "reg_alpha": 0.0,
+          "reg_lambda": 0.0,
+          "subsample": 1.0,
+          "subsample_for_bin": 200000,
+          "subsample_freq": 0,
+          "verbosity": -1
+        },
+        "selected_columns": [
+          "V_std",
+          "V14",
+          "V12",
+          "V4",
+          "V11",
+          "V10",
+          "V3",
+          "V_mean",
+          "V16",
+          "V2",
+          "V9",
+          "V7",
+          "V17",
+          "V1",
+          "V_skew",
+          "V6",
+          "V21",
+          "V18",
+          "V5",
+          "V27",
+          "V8",
+          "V19",
+          "V28",
+          "V20"
+        ],
+        "correlation_cutoff": 0.17727663401178037,
+        "selection_genuine": 394,
+        "selection_frauds": 394,
+        "selection_indices_sha256": "419eb85ef52f5bc246a203b9752ef56fb3a93186b6d4dfd95ed08636b49f2e33"
+      },
+      "train_rows": 227845,
+      "train_frauds": 394,
+      "evaluation": {
+        "rows": 56962,
+        "frauds": 98,
+        "genuine": 56864,
+        "tp": 79,
+        "fp": 5,
+        "fn": 19,
+        "tn": 56859,
+        "accuracy": 0.9995786664794073,
+        "precision": 0.9404761904761905,
+        "recall": 0.8061224489795918,
+        "f1": 0.8681318681318682,
+        "false_positive_rate": 8.792909397861564e-05,
+        "roc_auc_hard_predictions": 0.9030172599428067,
+        "classification_report": {
+          "0": {
+            "precision": 0.9996659516860649,
+            "recall": 0.9999120709060214,
+            "f1-score": 0.9997889961491797,
+            "support": 56864.0
+          },
+          "1": {
+            "precision": 0.9404761904761905,
+            "recall": 0.8061224489795918,
+            "f1-score": 0.8681318681318682,
+            "support": 98.0
+          },
+          "accuracy": 0.9995786664794073,
+          "macro avg": {
+            "precision": 0.9700710710811277,
+            "recall": 0.9030172599428066,
+            "f1-score": 0.9339604321405239,
+            "support": 56962.0
+          },
+          "weighted avg": {
+            "precision": 0.9995641189449643,
+            "recall": 0.9995786664794073,
+            "f1-score": 0.9995624872740402,
+            "support": 56962.0
+          }
+        },
+        "average_precision": 0.8358308132550771,
+        "roc_auc_scores": 0.9649604354966522,
+        "scores_sha256": "2786f496c600980e0e84e1756eebd5c9bbfd8fe73379e57466be662ec3530fed",
+        "average_precision_hard_predictions": 0.7584725255774664,
+        "matthews_correlation": 0.8705096324464109
+      },
+      "scores_sha256": "4227b4c02beb13de88519af5d127f6fe761640898e17b0a46c6e1ed5a57e3083",
+      "native_default_decisions": true,
+      "source_primary_metrics": "MCC, F1, AP and ROC AUC on hard predictions"
+    },
+    "preda_catboost": {
+      "population": "Author original validation",
+      "training": {
+        "rows_before": 182276,
+        "rows_after": 182276,
+        "frauds_after": 290,
+        "fit_seconds_including_feature_selection": 231.92144219999318,
+        "warnings": [],
+        "scope": "Every supplied training row fits the classifier; any RUS is for feature selection only",
+        "fitted_trees": 500,
+        "resolved_classifier_parameters_at_serialization": {
+          "nan_mode": "Min",
+          "eval_metric": "AUC",
+          "iterations": 500,
+          "sampling_frequency": "PerTree",
+          "leaf_estimation_method": "Newton",
+          "od_pval": 0,
+          "random_score_type": "NormalWithModelSizeDecrease",
+          "grow_policy": "SymmetricTree",
+          "penalties_coefficient": 1,
+          "boosting_type": "Plain",
+          "model_shrink_mode": "Constant",
+          "feature_border_type": "GreedyLogSum",
+          "bayesian_matrix_reg": 0.10000000149011612,
+          "eval_fraction": 0,
+          "force_unit_auto_pair_weights": false,
+          "l2_leaf_reg": 3,
+          "random_strength": 1,
+          "od_type": "Iter",
+          "rsm": 1,
+          "boost_from_average": false,
+          "model_size_reg": 0.5,
+          "pool_metainfo_options": {
+            "tags": {}
+          },
+          "subsample": 0.800000011920929,
+          "use_best_model": false,
+          "od_wait": 100,
+          "class_names": [
+            0,
+            1
+          ],
+          "random_seed": 2018,
+          "depth": 12,
+          "posterior_sampling": false,
+          "border_count": 254,
+          "classes_count": 0,
+          "auto_class_weights": "None",
+          "sparse_features_conflict_fraction": 0,
+          "leaf_estimation_backtracking": "AnyImprovement",
+          "best_model_min_trees": 1,
+          "model_shrink_rate": 0,
+          "min_data_in_leaf": 1,
+          "loss_function": "Logloss",
+          "learning_rate": 0.019999999552965164,
+          "score_function": "Cosine",
+          "task_type": "CPU",
+          "leaf_estimation_iterations": 10,
+          "bootstrap_type": "MVS",
+          "max_leaves": 4096
+        }
+      },
+      "train_rows": 182276,
+      "train_frauds": 290,
+      "evaluation": {
+        "rows": 45569,
+        "frauds": 102,
+        "genuine": 45467,
+        "tp": 73,
+        "fp": 4,
+        "fn": 29,
+        "tn": 45463,
+        "accuracy": 0.9992758234764862,
+        "precision": 0.948051948051948,
+        "recall": 0.7156862745098039,
+        "f1": 0.8156424581005587,
+        "false_positive_rate": 8.797589460487827e-05,
+        "roc_auc_hard_predictions": 0.8577991493075996,
+        "classification_report": {
+          "0": {
+            "precision": 0.9993625252791699,
+            "recall": 0.9999120241053951,
+            "f1-score": 0.9996371991776515,
+            "support": 45467.0
+          },
+          "1": {
+            "precision": 0.948051948051948,
+            "recall": 0.7156862745098039,
+            "f1-score": 0.8156424581005587,
+            "support": 102.0
+          },
+          "accuracy": 0.9992758234764862,
+          "macro avg": {
+            "precision": 0.973707236665559,
+            "recall": 0.8577991493075996,
+            "f1-score": 0.9076398286391051,
+            "support": 45569.0
+          },
+          "weighted avg": {
+            "precision": 0.9992476735405499,
+            "recall": 0.9992758234764862,
+            "f1-score": 0.999225352009843,
+            "support": 45569.0
+          }
+        },
+        "average_precision": 0.8131969284167946,
+        "roc_auc_scores": 0.984340722014717,
+        "scores_sha256": "9ac0e9ecc7a40b34e14aaa564f02fef262ecf490be16bc66eac9af97249557af",
+        "average_precision_hard_predictions": 0.6791441642940276,
+        "matthews_correlation": 0.8233882347952045
+      },
+      "scores_sha256": "816a1104d62ec3ff7dd12593e6a530dfdacbec0beb5b77c8726353d74fcfc1d3",
+      "native_default_decisions": true,
+      "source_primary_metrics": "ROC AUC on hard predictions"
+    }
+  },
+  "complete": true,
+  "verification": {
+    "saved_vectors_reconciled": 2,
+    "default_decisions_preserved": true,
+    "cross_author_populations_not_pooled": true,
+    "original_final_evaluator_invoked": false
+  }
+}
