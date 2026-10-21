@@ -94,6 +94,8 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | New external-implementation objective and checklist | [External study progress](docs/external-methods-progress.md) |
 | Feature summaries added without removing reference inputs | [Moment-only experiment](docs/forest-moments.md) |
 | Validation-frozen forest confirmation and CatBoost rescue | [Confirmation and rescue](docs/confirmation-rescue.md) |
+| Keep strong forest alerts while confirming marginal decisions | [Protected confirmation](docs/protected-confirmation.md) |
+| Fixed forest/CatBoost averages and validation-only candidate selection | [Forest/CatBoost blends](docs/forest-catboost-blend.md) |
 | Active capture and false-alarm improvement search | [Joint improvement progress](docs/joint-improvement-progress.md) |
 | Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
@@ -101,7 +103,7 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 178 tests pass locally, including 111 new experiment checks. Portable mode includes 164 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 184 tests pass locally, including 117 new experiment checks. Portable mode includes 170 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
 
 ## Repository structure
 
