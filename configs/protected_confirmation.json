@@ -1,0 +1,33 @@
+{
+  "scope": "Validation-frozen zero-FP strong-forest protection, marginal confirmation and CatBoost rescue; previously observed development data",
+  "sources": [
+    {
+      "run": "reports/forest-time-views",
+      "model": "forest_time_cycle"
+    },
+    {
+      "run": "reports/external-recipe-transfer",
+      "model": "preda_catboost"
+    }
+  ],
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "policies": [
+    {
+      "name": "half_budget",
+      "target": 0.0005,
+      "dominance": false
+    },
+    {
+      "name": "full_budget",
+      "target": 0.001,
+      "dominance": false
+    },
+    {
+      "name": "validation_dominance",
+      "target": 0.001,
+      "dominance": true
+    }
+  ],
+  "protection": "Lowest observed validation forest score above all validation genuine scores, inside original forest alerts; ties kept intact"
+}

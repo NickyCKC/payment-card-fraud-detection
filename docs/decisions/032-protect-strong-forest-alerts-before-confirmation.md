@@ -1,0 +1,11 @@
+# Decision 032: Protect strong forest alerts before confirmation
+
+The previous CatBoost confirmation/rescue rule reduces false alarms from 101 to 83 but loses three captures compared with the reference's 208/251. Blanket confirmation can discard forest decisions even when the forest is very confident. Test a specific alternative before abandoning the two-model approach.
+
+Preserve the original validation-selected forest threshold. Also choose the lowest observed validation forest score strictly above every validation genuine score, restricted to original forest alerts. Scores at or above this second threshold are protected: they remain alerts regardless of CatBoost. If no such score exists, there is no protected branch. Equal-score groups remain intact. This gives zero false alarms in the protected branch on validation only; it does not promise zero false alarms later.
+
+Among the remaining forest alerts, search a CatBoost confirmation cutoff. Among forest non-alerts, search a CatBoost rescue cutoff at least as high as the confirmation cutoff. Maximize validation capture, then minimize false alarms, then prefer higher rescue/confirmation thresholds. Use the original complete validation genuine population for the budget, including protected decisions. Three fixed policies use 0.05%, 0.1%, or 0.1% plus validation dominance over the reference with an exact reference fallback. The protection cutoff is fixed before searching the CatBoost cutoffs, rather than another parameter tuned on later labels.
+
+Use the same saved forest/CatBoost models, aligned rows, source checksums and three expanding chronological windows. No simulated label delay or new training is added. Freeze all nine rules before later replay; preserve original frozen policies and previous experiment files. Exact exhaustive small-data comparisons check the compressed cutoff search, ties and empty branches.
+
+Primary preference remains maximum validated recall within 0.1% FPR, with 100% recall aspirational. Report both capture and false alarms against 208/101 and the per-period ceiling; strict joint improvement is more captures and fewer false alarms without a breach. Even success on these repeatedly explored development periods would require new independent data before a generalization or production claim. See [protected confirmation](../protected-confirmation.md).
