@@ -1,0 +1,9 @@
+# Decision 031: Test confirmation and rescue without averaging incomparable raw scores
+
+The forest and source CatBoost are trained on identical chronological populations but have different score scales and errors. Earlier raw-score forest/XGBoost averages did not help. Test interpretable decisions instead: CatBoost confirms forest-positive cases at a lower threshold and rescues forest-negative cases only at a higher threshold. The forest's existing validation threshold remains fixed.
+
+Choose the two CatBoost thresholds from validation only, requiring confirmation <= rescue. Use complete score-tie groups and an exact compressed frontier search; never split tied labels. Predeclare half-budget (0.05%) and full-budget (0.1%) variants. A third variant requires validation capture at least equal to the forest and false alarms no greater than the forest; if no strict validation gain exists, retain the original rule exactly. Threshold ties prefer higher rescue and confirmation thresholds after maximum validation capture and fewer false alarms.
+
+Freeze all nine policies across the three periods before computing later policy decisions. Source predictions are already observed, so this is a retrospective development replay, not a fresh test. No new model is trained. Reconstruct calibration decisions, hash-check saved sources/outputs and independently check confusion counts. Actual operating eligibility remains <=0.1% in each period, even for policies calibrated more tightly. Strict joint improvement requires more than 208 frauds caught and fewer than 101 false alarms; partial improvements must remain distinct.
+
+The rule uses prediction evidence only at inference. No current fraud label, later label, synthetic delay or hidden simulator information enters decisions. The original service, retained candidate and all source model artifacts remain unchanged. See the [gate report](../confirmation-rescue.md).
