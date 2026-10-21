@@ -23,7 +23,9 @@ These are synthetic-data and local-machine results. Scores are uncalibrated. The
 
 The original-card comparison recommends the daily-phase weighted forest: **208/251 frauds caught (82.87% recall), 101/170,635 genuine payments flagged (0.05919% FPR)**, with each of three chronological periods below the user's 0.1% ceiling. This is pooled evidence from three refits on explored data, not one deployment model or an independent final test. A separately retained last-window candidate reproduces its saved scores exactly. See the [recommendation, candidate CLI, bundle, and local timing conditions](docs/solution-recommendation.md).
 
-The subsequent [external implementation study](docs/external-recipe-transfer.md) tested two additional authors' recipes and a direct feature transfer. Both boosting recipes ran within the observed FPR budget; CatBoost was much faster in the local pipeline benchmark, but neither improved fraud capture under the current criterion. The reference model remains selected.
+The subsequent [external implementation study](docs/external-recipe-transfer.md) tested two additional authors' recipes and a direct feature transfer. Both boosting recipes ran within the observed FPR budget; CatBoost was much faster in the local pipeline benchmark, but neither alone improved fraud capture under the current criterion.
+
+The later [joint-improvement search](docs/joint-improvement-completion.md) found a small observed gain with unanimous votes from three independently calibrated forest/CatBoost blends: **209/251 frauds caught and 98/170,635 false alarms**, with every period below 0.1% FPR. The paired audit preserves all 208 original captures, adds one and reduces false alarms by three overall. This is development evidence on repeatedly explored data; no statistical significance or future-performance guarantee is claimed. Combined-model serving latency is unmeasured, and the retained single-forest artifact/service remain unchanged.
 
 ## Start here
 
@@ -98,14 +100,18 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Fixed forest/CatBoost averages and validation-only candidate selection | [Forest/CatBoost blends](docs/forest-catboost-blend.md) |
 | Fixed randomized split thresholds and full-row tree training | [Extra Trees comparison](docs/extra-trees.md) |
 | Class weighting removed without changing training rows | [Unweighted forest comparison](docs/unweighted-forest.md) |
-| Active capture and false-alarm improvement search | [Joint improvement progress](docs/joint-improvement-progress.md) |
+| Remove time inputs from unweighted forests | [Time-free unweighted comparison](docs/unweighted-timefree.md) |
+| Minimum, median and mean across fixed forest seeds before CatBoost blending | [Seed/CatBoost blends](docs/seed-catboost-blend.md) |
+| Independently calibrated member votes and the observed joint gain | [Seed-blend voting](docs/seed-blend-votes.md) |
+| Capture and false-alarm experiment outcomes | [Joint improvement progress](docs/joint-improvement-progress.md) |
+| Verified joint gain, paired changes and assessment limits | [Joint completion audit](docs/joint-improvement-completion.md) |
 | Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |
 | Interview explanation and supported resume bullets | [Interview notes](docs/interview-notes.md) |
 | Original eight-stage implementation plan | [Roadmap](docs/roadmap.md) |
 
-Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 188 tests pass locally, including 121 new experiment checks. Portable mode includes 174 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
+Reviewed JSON summaries live in `docs/`. The original local model, CSVs, row-level predictions, service databases, backups, and generated reports are ignored. The original 67 tests passed in a separate clean checkout. After the experiment extensions, all 194 tests pass locally, including 127 new experiment checks. Portable mode includes 180 tests with all optional experiment/boosting dependencies installed; optional sampler, shared-benchmark, and XGBoost checks skip when their dependencies are absent. Hosted CI has not been executed.
 
 ## Repository structure
 

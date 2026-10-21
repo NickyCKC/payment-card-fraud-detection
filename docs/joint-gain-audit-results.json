@@ -1,0 +1,88 @@
+{
+  "scope": "Small observed development gain; not statistical significance, fresh-final or future-payment evidence",
+  "source_report_sha256": "f81be2aca02f9a1b3bcd532552a5089f96db7f29ba5f74da5300b23a2a7f738b",
+  "freeze_sha256": "01c7c3a3583e1012764ba9f40aa4be332cac22a03ace1c35ea6de5dd3792e96d",
+  "audit_source_sha256": "d1c1afeb10fd0498799a19fe6e375afbc152cffc182af9081122bb3eab4f6c8f",
+  "baseline_counts": {
+    "tp": 208,
+    "fp": 101,
+    "fn": 43,
+    "tn": 170534
+  },
+  "unanimous_counts": {
+    "tp": 209,
+    "fp": 98,
+    "fn": 42,
+    "tn": 170537
+  },
+  "periods": {
+    "window_1": {
+      "frauds": 119,
+      "genuine": 56842,
+      "tp": 104,
+      "fp": 50,
+      "fn": 15,
+      "tn": 56792,
+      "false_positive_rate": 0.0008796312585764047,
+      "paired_changes": {
+        "lost_fraud": 0,
+        "gained_fraud": 1,
+        "removed_false_alarms": 1,
+        "added_false_alarms": 3
+      }
+    },
+    "window_2": {
+      "frauds": 57,
+      "genuine": 56906,
+      "tp": 44,
+      "fp": 15,
+      "fn": 13,
+      "tn": 56891,
+      "false_positive_rate": 0.0002635925912909008,
+      "paired_changes": {
+        "lost_fraud": 0,
+        "gained_fraud": 0,
+        "removed_false_alarms": 5,
+        "added_false_alarms": 0
+      }
+    },
+    "window_3": {
+      "frauds": 75,
+      "genuine": 56887,
+      "tp": 61,
+      "fp": 33,
+      "fn": 14,
+      "tn": 56854,
+      "false_positive_rate": 0.000580097386046021,
+      "paired_changes": {
+        "lost_fraud": 0,
+        "gained_fraud": 0,
+        "removed_false_alarms": 1,
+        "added_false_alarms": 1
+      }
+    }
+  },
+  "paired_changes": {
+    "lost_fraud": 0,
+    "gained_fraud": 1,
+    "removed_false_alarms": 7,
+    "added_false_alarms": 4
+  },
+  "requirements": {
+    "identical_251_fraud_and_170635_genuine_rows": true,
+    "more_capture_than_208": true,
+    "fewer_false_alarms_than_101": true,
+    "all_three_periods_within_0_1_percent": true,
+    "zero_simulated_label_delay": true,
+    "fixed_unanimity_after_validation_member_calibration": true,
+    "no_original_fraud_capture_lost": true,
+    "original_final_evaluator_not_invoked": true
+  },
+  "validation_selected_recipe_counts": {
+    "tp": 209,
+    "fp": 103,
+    "fn": 42,
+    "tn": 170532
+  },
+  "validation_selection_note": "Per-window validation selection yields 209/103, not the fixed unanimous policy's 209/98; neither is an independent final assessment."
+}
