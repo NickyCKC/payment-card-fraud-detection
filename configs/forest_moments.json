@@ -1,0 +1,12 @@
+{
+  "scope": "Moment-only additions to the preserved daily-phase forest; explored original data; zero simulated delay",
+  "reference_run": "reports/forest-time-views",
+  "reference_model": "forest_time_cycle",
+  "moment_modes": ["std", "all"],
+  "fit_budget": 6,
+  "label_delay_days": 0,
+  "primary_false_positive_target": 0.001,
+  "false_positive_targets": [0.0001, 0.001, 0.005, 0.01],
+  "recall_targets": [0.9, 0.95, 0.99, 1.0],
+  "joint_improvement_baseline": {"frauds_caught": 208, "false_alarms": 101}
+}
