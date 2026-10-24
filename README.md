@@ -42,6 +42,8 @@ $env:FRAUD_ENSEMBLE_DB_PATH = 'data/service/ensemble.sqlite'
 
 Open `http://127.0.0.1:8766/`, load the artificial example and inspect the unanimous decision. The profile requires Time, V1–V28 and Amount; it does not convert raw card details into PCA features. To use the original synthetic service, set FRAUD_MODEL to `synthetic` and follow its existing guide below.
 
+The [clean runtime verification](docs/ensemble-clean-runtime-results.json) restores the bundle into a clean committed source copy and passes 17 serving-specific tests using only the declared API/ensemble dependencies, without the original dataset or synthetic model.
+
 ## Start here
 
 Use **Windows x64 and Python 3.13.14**. An existing working checkout has its local frozen artifacts. A fresh clone also needs the retained artifact bundle because the original model binary is deliberately outside Git.
@@ -123,6 +125,7 @@ The [architecture diagram](docs/architecture.md) shows the offline and online pa
 | Retained ensemble, application, examples, package and measured HTTP performance | [Ensemble serving guide](docs/ensemble-serving.md) |
 | Actual fresh-data availability and guarded assessment workflow | [Fresh-data availability](docs/fresh-data-availability.md) |
 | Remaining application milestone evidence and pending data requirement | [Implementation checklist](docs/ensemble-implementation-progress.md) |
+| Final application delivery, verification scope and accepted limitations | [Delivery audit](docs/ensemble-delivery-audit.md) |
 | Search history, strongest evidence, and assessment limits | [Optimization progress](docs/optimization-progress.md) |
 | Frozen final outcome | [Final assessment](docs/final-assessment.md) |
 | API, recovery, and full-request timing | [Service guide](docs/scoring-api.md) |

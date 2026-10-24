@@ -74,6 +74,8 @@ Model loading is excluded from those per-call timings. Initial startup measured 
 
 The integration suite covers offline/API equality, strict inputs, cache/conflict behavior, restart, concurrent duplicate requests, corrupt saved responses and injected inference/storage failures. All 211 local tests pass. The served HTML, JavaScript syntax, duplicate DOM IDs and real HTTP example/status/recent flow were checked. No browser was connected to the UI tool, so **live visual QA and a screenshot are not claimed**; see [dashboard evidence](ensemble-dashboard-checks.json).
 
+The [clean runtime check](ensemble-clean-runtime-results.json) extracted the committed source tree without datasets or model artifacts, created a new virtual environment and installed only requirements-api.txt plus requirements-ensemble.txt. The bundle restored, all 17 serving-specific tests passed and an isolated CLI/API check reproduced approve/review examples and cached retries. The original dataset and synthetic policy model were absent, as were imbalanced-learn, LightGBM and XGBoost. This is clean-runtime functional evidence, not fresh fraud-detection evidence. The bundle ZIP itself must be supplied separately at the documented location before running its verifier.
+
 ## Independent validation
 
 Fresh-data assessment remains pending. A fresh download from the original Kaggle source is byte-identical to the explored CSV, and the checked alternatives do not establish compatible PCA/Time inputs. The executable assessment guard and provenance template are ready, but no new independent accuracy result is reported. See [source availability](fresh-data-availability.md) and [implementation progress](ensemble-implementation-progress.md).

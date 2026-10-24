@@ -1,0 +1,33 @@
+{
+  "serving_runtime_versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10"
+  },
+  "source_modules_imported_from_clean_copy": true,
+  "experiment_packages_absent": {
+    "imblearn": true,
+    "lightgbm": true,
+    "xgboost": true
+  },
+  "original_dataset_and_synthetic_model_not_required": true,
+  "bundle_restore_and_separate_process_cli_passed": true,
+  "verifier_created_its_missing_reports_directory": true,
+  "real_model_approve_review_and_idempotence_checks_passed": true,
+  "serving_test_suite": {
+    "tests": 17,
+    "passed": true
+  },
+  "dependency_check": "No broken requirements found",
+  "scope": "Fresh source/runtime functional verification; not fresh fraud accuracy validation",
+  "tested_source_commit": "2a01ea7",
+  "source_archive_sha256": "27cf9bdcdff8001c6fb80b7351a23101c3e655b42997e8607029fb5f8c2ee22e",
+  "source_copy_method": "git archive of the committed tree; runtime artifacts excluded",
+  "installed_requirements": {
+    "requirements.txt": "07e7701843dc925d477d88a8898c9eab0268e206dd765a539d7ba8ca633710c8",
+    "requirements-api.txt": "a0bfb6bed2dd7fdbcbaa740a835c43c037932a98ee024579234b4f47d874bdb9",
+    "requirements-ensemble.txt": "2c6131a8d1166c3b6c4d91b7fa36f30de66b8f4ef2e96ea0fce0a50d7a3ddc6c"
+  }
+}

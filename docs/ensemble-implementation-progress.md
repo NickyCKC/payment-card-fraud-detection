@@ -13,4 +13,6 @@ Delivery scope: finish the current application and update GitHub, with the indep
 
 All 211 local tests pass. Portable mode excludes both service integration suites, which require retained runtime artifacts. The original synthetic policy and earlier single-forest candidate remain unchanged; the ensemble retains the latest four-model artifact rather than attributing pooled three-refit metrics to one deployment.
 
+The [clean committed-source/runtime record](ensemble-clean-runtime-results.json) separately passes 17 serving-specific tests with only declared serving dependencies and a restored bundle. Original data/synthetic weights and experiment-only libraries are absent. See the [delivery audit](ensemble-delivery-audit.md) for the final requirement-to-evidence mapping.
+
 The complete earlier experiment goal remains recorded in [the joint-improvement audit](joint-improvement-completion.md). An implementation-ready independent assessment is not the same as actually obtaining and evaluating suitable unseen data. Independent validation remains future work; finishing the current release with that limitation does not turn old-data replay into fresh evidence.
