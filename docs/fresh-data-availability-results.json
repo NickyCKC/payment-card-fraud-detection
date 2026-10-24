@@ -1,0 +1,72 @@
+{
+  "checked_date": "2026-10-24",
+  "retrieval": "Public Kaggle DatasetApiService metadata/file listing and original raw-file download",
+  "status": "Fresh independent assessment remains pending; no compatible independent collection established among the checked sources",
+  "original_current_files": [
+    {
+      "name": "creditcard.csv",
+      "bytes": 150828752
+    }
+  ],
+  "original_fresh_download_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "matches_previously_explored_csv_byte_for_byte": true,
+  "datasets_checked": [
+    {
+      "dataset": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "title": "Credit Card Fraud Detection",
+      "licenses": [
+        {
+          "name": "DbCL-1.0"
+        }
+      ],
+      "metadata_sha256": "9f49885d81c67214402d2ad74fdff6a5813a5f5ca84b77c5814ba658adeba376",
+      "disposition": "Fresh download is byte-identical to the explored original data; no independent rows supplied."
+    },
+    {
+      "dataset": "https://www.kaggle.com/datasets/nelgiriyewithana/credit-card-fraud-detection-dataset-2023",
+      "title": "Credit Card Fraud Detection Dataset 2023",
+      "licenses": [
+        {
+          "name": "other"
+        }
+      ],
+      "metadata_sha256": "235dc7914aaf0bf22efe59a4d372a9be2f255624e01736ce251e3bb3a6204ef6",
+      "disposition": "Publisher lists id, V1-V28, Amount and Class without Time; reuse of the original PCA mapping and clock is not established."
+    },
+    {
+      "dataset": "https://www.kaggle.com/datasets/joebeachcapital/credit-card-fraud",
+      "title": "Credit Card Fraud",
+      "licenses": [
+        {
+          "name": "DbCL-1.0"
+        }
+      ],
+      "metadata_sha256": "70ab5f9cade80561f63c5c813e6071665279be6a70dffa1218f74046dda74f56",
+      "disposition": "Publisher describes the same September 2013 two-day, 284807-row/492-fraud collection, not an independent collection."
+    },
+    {
+      "dataset": "https://www.kaggle.com/datasets/dhanushnarayananr/credit-card-fraud",
+      "title": "Credit Card Fraud ",
+      "licenses": [
+        {
+          "name": "CC0-1.0"
+        }
+      ],
+      "metadata_sha256": "f772d42c1e8ee946d1ced1e559c9304dbcb0ed0a55694341c807c734bf449123",
+      "disposition": "Different input contract: distance, purchase ratio and payment-method features rather than original PCA inputs."
+    },
+    {
+      "dataset": "https://www.kaggle.com/datasets/kartik2112/fraud-detection",
+      "title": "Credit Card Transactions Fraud Detection Dataset",
+      "licenses": [
+        {
+          "name": "CC0-1.0"
+        }
+      ],
+      "metadata_sha256": "730724dea8bf4bac520b6aec0d97c4b8d9c942752bdbbaf2c38c92f77835fead",
+      "disposition": "Publisher describes Sparkov simulated transactions; these are not compatible original-PCA observations."
+    }
+  ],
+  "assessment_executed": false,
+  "next_requirement": "Independent labelled rows on the same documented PCA mapping and original Time origin, or a separately scoped new dataset/model study."
+}

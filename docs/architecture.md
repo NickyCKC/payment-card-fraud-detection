@@ -54,3 +54,25 @@ The artifact bundle restores four allowlisted files: model, split manifest, fina
 The model is an in-memory CPU estimator, state changes are serialized, and history staging copies state. There is no distributed feature store, concurrent-worker coordination, arbitrary event reordering, or production deployment. Label timing is exactly seven days. See [the model card](model-card.md) and [service guide](scoring-api.md).
 
 The diagram is a code-native architecture view. Browser automation was unavailable for a dashboard screenshot; no rendered screenshot or visual QA is claimed. The page was checked over HTTP, its JavaScript parsed, and its backing endpoints tested.
+
+## Retained original-card ensemble profile
+
+The additional [ensemble application](ensemble-serving.md) consumes the original anonymized features rather than synthetic customer/terminal records. Its input representation is already transformed; the original PCA transformation from raw card details is unavailable. No delayed-label histories or synthetic label endpoint are used in this profile. The old profile and its frozen policy remain unchanged.
+
+```mermaid
+flowchart LR
+    UI[Ensemble dashboard] --> API[Strict feature API]
+    API --> Cache{Saved request ID?}
+    Cache -->|Identical retry| Saved[Return saved result]
+    Cache -->|New request| RF[Forests: seeds 42, 7, 19]
+    Cache -->|New request| Cat[Shared CatBoost]
+    RF --> Blend[Three fixed 75/25 member scores]
+    Cat --> Blend
+    Blend --> Cut[Independent frozen member cutoffs]
+    Cut --> Vote[Review only with all three votes]
+    Vote --> DB[Commit request and response to SQLite]
+    DB --> Result[Return member explanations and decision]
+    DB --> Restore[Reproduce stored responses on restart]
+```
+
+One process owns a profile-specific database, and a lock serializes inference/cache/commit. Failed inference or storage creates no successful response event; a changed payload under an existing request ID is rejected. A new server process restored 100 payments and returned a cached identical retry without duplication in the real HTTP benchmark. Combined HTTP p50/p95 were 151.78/187.12 ms under the recorded local conditions, including durable writes. See [benchmark evidence](ensemble-serving-benchmark-results.json) for exclusions and startup/recovery costs.

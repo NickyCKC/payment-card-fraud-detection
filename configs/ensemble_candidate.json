@@ -1,0 +1,77 @@
+{
+  "candidate_id": "original-card-unanimous-v1",
+  "ordered_inputs": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount"
+  ],
+  "forest_seeds": [
+    42,
+    7,
+    19
+  ],
+  "forest_models": [
+    "models/ensemble-candidate-v1/forest_42.joblib",
+    "models/ensemble-candidate-v1/forest_7.joblib",
+    "models/ensemble-candidate-v1/forest_19.joblib"
+  ],
+  "catboost_model": "models/ensemble-candidate-v1/catboost.cbm",
+  "member_thresholds": [
+    0.1871626456734157,
+    0.15282311310851707,
+    0.1547037041944468
+  ],
+  "weights": [
+    0.75,
+    0.25
+  ],
+  "comparison": ">=",
+  "votes_required": 3,
+  "versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "catboost": "1.2.10"
+  },
+  "scope": "Retained window-3 development ensemble; pooled three-refit evidence is not single-model performance",
+  "source_window": "window_3",
+  "source_freeze_sha256": "01c7c3a3583e1012764ba9f40aa4be332cac22a03ace1c35ea6de5dd3792e96d",
+  "files_sha256": {
+    "models/ensemble-candidate-v1/forest_42.joblib": "76f2e179bb60e5917fd5d9d1f928a526852f11b9917846baaae0a6be186b1aba",
+    "models/ensemble-candidate-v1/forest_7.joblib": "dedeadd304a5e0da93f38635bea656dc5faea1627fc7385490e9622cb2a27685",
+    "models/ensemble-candidate-v1/forest_19.joblib": "74fb64972facb6a3d7b086fc4dd8ac3219575ff3051f14aa3dc96f1d4d4c7d41",
+    "models/ensemble-candidate-v1/catboost.cbm": "d31911f2c118ad0e0a4f27c5944ce5cca943b132a912d73ba40469a156b25ee6",
+    "scripts/ensemble_candidate.py": "de655c13947092511ac38f5bae77b8eb86a3d1e5c7e5c008bd253ec0a839ce0c",
+    "scripts/original_card_candidate.py": "7a7b1c052485281b587aea3e9373b0f05f19127d927f7a82b465c06901cacacc",
+    "scripts/time_representation.py": "21a8c59925847cb7515e2a0f5f6ca4317a899b9baf63aadb6978f9c8ab371c16",
+    "requirements-ensemble.txt": "2c6131a8d1166c3b6c4d91b7fa36f30de66b8f4ef2e96ea0fce0a50d7a3ddc6c"
+  }
+}

@@ -1,0 +1,9 @@
+# Decision 041: Do not count dataset recopies as fresh validation
+
+The remaining validation milestone requires previously unseen, labelled transactions that the frozen ensemble can interpret. Downloading the original Kaggle file again does not provide new observations. Identically named anonymized features in another dataset do not establish the same PCA basis, scale or Time origin.
+
+Check the original source and related Kaggle releases using the public DatasetApiService. Download the current original CSV and compare it byte for byte with the explored data. The SHA-256 is identical: 76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89. The original collection has no additional unseen file. A reviewed republishing source describes the same collection. The reviewed 2023 release does not document compatible original clock/PCA mapping, and other reviewed sources use different features or simulated data. No fresh accuracy result is produced from these sources.
+
+Implement an assessment command that never retrains or tunes thresholds, but requires source/license and feature-mapping evidence for manual review. Reject incompatible columns, invalid labels, nonfinite inputs, nonfuture original-clock times and overlap in PCA/Amount feature patterns. Exclude Time when checking overlap so shifting old timestamps cannot manufacture freshness. Provenance declarations are operator-supplied claims, not facts the program can certify.
+
+Keep actual fresh-data assessment pending. Do not replace it with replay consistency, an old-data reshuffle, a synthetic fixture or scoring incompatible V columns. A new dataset/feature/model study could be useful, but would answer a different question from validation of this frozen ensemble. See [source availability](../fresh-data-availability.md), [reviewed evidence](../fresh-data-availability-results.json) and the [implementation checklist](../ensemble-implementation-progress.md).

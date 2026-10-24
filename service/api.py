@@ -14,6 +14,12 @@ from service.schemas import ScoreRequest, LabelRequest
 
 
 def create_app(db_path=None):
+    profile = os.environ.get('FRAUD_MODEL','synthetic')
+    if profile == 'ensemble':
+        from service.ensemble_api import create_app as ensemble_app
+        return ensemble_app(db_path)
+    if profile != 'synthetic':
+        raise ValueError('FRAUD_MODEL must be synthetic or ensemble')
     @asynccontextmanager
     async def lifespan(app):
         path = Path(db_path or os.environ.get('FRAUD_DB_PATH',ROOT/'data/service/state.sqlite'))

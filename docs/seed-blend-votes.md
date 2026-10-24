@@ -1,5 +1,7 @@
 # Votes over independently calibrated seed blends
 
+Later application update: the [ensemble guide](ensemble-serving.md) now documents a retained last-window artifact, local API/dashboard, bundle restoration and measured HTTP latency. Its own last-window evaluation is kept separate from pooled recipe outcomes below. No production deployment or actual fresh-data assessment is claimed.
+
 Status: all member cutoffs and policy choices frozen, one-time replay complete and independently reconciled. The fixed unanimous policy achieves an observed joint improvement. See [Decision 038](decisions/038-vote-on-independently-calibrated-seed-blends.md).
 
 Across the identical 251 frauds and 170,635 genuine payments:

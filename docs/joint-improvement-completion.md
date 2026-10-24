@@ -1,5 +1,7 @@
 # Joint-improvement experiment completion audit
 
+Later application update: [ensemble packaging, serving and local benchmarks](ensemble-serving.md) are now implemented separately from this completed exploratory audit. The original artifacts remain preserved. The new [application checklist](ensemble-implementation-progress.md) reports independent data validation as pending; this historical experiment completion does not mark that broader objective complete.
+
 The requested exploratory objective was to find experiments that increase fraud caught and decrease false alarms. The fixed unanimous seed-blend rule achieves that on the same observed chronological development rows: **209/251 frauds caught and 98/170,635 false alarms**, versus **208 and 101** for the original reference. Recall rises from 82.87% to 83.27%; pooled FPR falls from 0.05919% to 0.05743%. The gain is one additional capture and three fewer false alarms overall.
 
 | Requirement | Authoritative evidence | Outcome |

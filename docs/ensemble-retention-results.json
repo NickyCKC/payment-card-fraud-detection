@@ -1,0 +1,35 @@
+{
+  "candidate_id": "original-card-unanimous-v1",
+  "policy_sha256": "b7e004d8e038bb050baeb120132f4ef9209f851fbe30ee2ef56816a9f165c00d",
+  "bundle_path": "models/exports/ensemble-candidate-v1.zip",
+  "bundle_sha256": "8690610ae0e70afc86f337d29d30a0b3f39e838d001ab4ea74613cdd93a20b42",
+  "retained_window": "window_3",
+  "verification": {
+    "validation": {
+      "rows": 28481,
+      "four_score_vectors_bit_identical": true,
+      "all_vote_counts_and_decisions_identical": true,
+      "counts": {
+        "tp": 28,
+        "fp": 13,
+        "fn": 5,
+        "tn": 28435
+      }
+    },
+    "evaluation": {
+      "rows": 56962,
+      "four_score_vectors_bit_identical": true,
+      "all_vote_counts_and_decisions_identical": true,
+      "counts": {
+        "tp": 61,
+        "fp": 33,
+        "fn": 14,
+        "tn": 56854
+      }
+    }
+  },
+  "isolated_fresh_process_restore_passed": true,
+  "native_catboost_export_no_experiment_wrapper_imports": true,
+  "source_code_sha256": "11623314d5ab69db60f9b977b01a4bf7540b4d10c9dab3bd188aefce77424bf6",
+  "scope": "Consistency replay of already observed data, not a new independent assessment"
+}

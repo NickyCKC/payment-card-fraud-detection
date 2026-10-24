@@ -1,0 +1,8 @@
+{
+  "html_sha256": "41f1981d7558b3cb7b504bb79ee16ac875427e74c4bc046d5ebc1cf7d3bd071a",
+  "javascript_syntax_check_exit_code": 0,
+  "duplicate_ids": 0,
+  "served_html_matches_source": true,
+  "real_http_example_submission_and_status_recent_passed": true,
+  "live_browser_visual_check": "Unavailable: no connected browsers returned by cua.listBrowsers; no screenshot or visual QA claimed"
+}

@@ -1,0 +1,54 @@
+{
+  "candidate_id": "original-card-unanimous-v1",
+  "policy_sha256": "b7e004d8e038bb050baeb120132f4ef9209f851fbe30ee2ef56816a9f165c00d",
+  "source_code_sha256": "e688654b2a810a1c747aa57daf753fe1092cae6b8ccf6c84e3757afc308d8f49",
+  "conditions": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "versions": {
+      "python": "3.13.14",
+      "numpy": "2.5.4",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "catboost": "1.2.10"
+    },
+    "forests": 3,
+    "catboost_models": 1,
+    "forest_jobs": 1,
+    "catboost_threads": 1,
+    "numerical_threads": 1,
+    "rows_per_call": 1,
+    "rounds": 3,
+    "warmup_calls_per_kind": 10,
+    "calls_per_round_per_kind": 30,
+    "sequential_http_keepalive": true,
+    "data": "Previously observed window-3 validation inputs; not new accuracy evidence"
+  },
+  "measurements": {
+    "validated_scorer_call": {
+      "calls": 90,
+      "p50_ms": 146.9682,
+      "p95_ms": 179.224905
+    },
+    "full_loopback_http": {
+      "calls": 90,
+      "p50_ms": 151.7751,
+      "p95_ms": 187.11925499999998
+    },
+    "server_processing": {
+      "calls": 90,
+      "p50_ms": 146.50985,
+      "p95_ms": 183.441015
+    }
+  },
+  "startup_seconds": 7.945418399991468,
+  "restart_and_100_response_replays_seconds": 20.588417800026946,
+  "verification": {
+    "all_90_measured_http_outputs_match_offline": true,
+    "sqlite_writes_included": true,
+    "fresh_request_ids_for_latency_samples": true,
+    "restart_restored_100_payments": true,
+    "retry_after_restart_cached_without_duplicate": true,
+    "restart_used_new_server_process": true
+  },
+  "exclusions": "No TLS, remote network, production load, feature generation from raw card details or fresh accuracy assessment; model load excluded from per-call timings"
+}

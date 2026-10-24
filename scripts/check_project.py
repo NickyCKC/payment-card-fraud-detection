@@ -39,7 +39,7 @@ def main():
     loader = unittest.TestLoader()
     suite = unittest.TestSuite()
     for path in sorted((ROOT/'tests').glob('test_*.py')):
-        if args.portable and path.name=='test_service.py':
+        if args.portable and path.name in {'test_service.py','test_ensemble_service.py'}:
             continue
         suite.addTests(loader.discover(str(ROOT/'tests'),pattern=path.name))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
