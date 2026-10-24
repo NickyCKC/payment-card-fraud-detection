@@ -17,6 +17,7 @@ def main():
     example=root/'examples/original_card_payment.json'
     expected=scoring.load_ensemble().score(json.loads(example.read_text(encoding='utf-8')))
     parent=(root/'reports').resolve()
+    parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='ensemble-restore-check-',dir=parent) as folder:
         destination=Path(folder).resolve()
         if not destination.is_relative_to(parent):

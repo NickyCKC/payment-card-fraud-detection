@@ -44,6 +44,7 @@ class EnsembleServiceTests(unittest.TestCase):
         result = self.client.post('/score',json=payload)
         self.assertEqual(result.status_code,200,result.text)
         self.assertEqual(result.json()['results'],self.candidate.score(payload['payments']))
+        self.assertEqual([r['decision'] for r in result.json()['results']],['approve','review'])
         self.assertEqual(self.client.get('/status').json()['payments'],2)
         self.assertEqual(len(self.client.get('/recent').json()),2)
         self.assertEqual(self.client.get('/example').status_code,200)

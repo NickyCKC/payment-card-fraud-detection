@@ -2,7 +2,7 @@
 
 A payment-card fraud detection project.
 
-**Status:** The original eight implementation stages are complete. The unanimous original-card ensemble is now packaged and connected to an API/dashboard, with measured HTTP latency and recovery checks. All 211 local tests pass. Actual fresh-data validation remains pending; see the [remaining-milestone checklist](docs/ensemble-implementation-progress.md). The original clean-checkout verification passed its 67 tests; see the [historical record](docs/reproducibility-results.json).
+**Status:** The original eight stages and current ensemble application implementation are complete, with the independent-data limitation documented. The ensemble has a retained package, API/dashboard, measured HTTP latency and recovery checks. All 211 local tests pass. No actual fresh-data accuracy result is claimed; see the [delivery checklist](docs/ensemble-implementation-progress.md). The original clean-checkout verification passed its 67 tests; see the [historical record](docs/reproducibility-results.json).
 
 Two local profiles return simulated approve/review decisions. The original synthetic profile calculates time-safe customer/terminal histories and scores them with frozen gradient boosting. The ensemble profile scores the original anonymized card features using three forest/CatBoost member votes. Both have a dashboard and durable SQLite request history; their input formats and model artifacts remain separate.
 

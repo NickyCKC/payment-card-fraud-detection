@@ -29,6 +29,8 @@ Invoke-RestMethod -Uri http://127.0.0.1:8766/status
 
 Successful scoring returns three member scores and alerts, a vote count from zero to three, a simulated approve/review decision, `replayed` and server processing time. Repeating the identical request returns the saved result with `replayed: true`; changing its payload while reusing request_id returns 409. Use a new ID for a genuinely new submission. An API request accepts 1 to 128 payments; the dashboard submits one at a time. Missing/extra fields, labels, booleans, invalid numbers and malformed envelopes are rejected with 422.
 
+For both decision paths, use [the approve example](../examples/ensemble_request.json) and [the review example](../examples/ensemble_review_request.json). Both contain artificial feature values, not labelled real payments. The retained model returns zero and three alerts respectively; this verifies functional behavior rather than detection accuracy. Submit either request with the PowerShell command above, or paste its payment object into the dashboard.
+
 | Endpoint | Purpose |
 | --- | --- |
 | GET / | Ensemble dashboard |
